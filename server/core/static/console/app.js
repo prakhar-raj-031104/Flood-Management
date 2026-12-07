@@ -1143,8 +1143,7 @@
       <label class="f" for="lpin" style="margin-top:12px">PIN</label><input class="in" id="lpin" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password" required>
       ${err ? `<div class="callout bad small" style="margin-top:10px">${esc(err)}</div>` : ""}
       <button class="btn primary lg" style="width:100%;justify-content:center;margin-top:16px" type="submit">Log in</button>
-      <div class="demo-hint" style="margin-top:16px"><b>Demo posts.</b> Control room operator <span class="mono">CR-OP1</span> PIN <span class="mono">1234</span> ·
-        in-charge <span class="mono">CR-HEAD</span> <span class="mono">1111</span> · circle officer <span class="mono">CO-GOGRI</span> <span class="mono">3333</span> · health <span class="mono">PHC-GOGRI</span> <span class="mono">5555</span>.
+      <div class="demo-hint" style="margin-top:16px"><b>Demo:</b> every post uses PIN <span class="mono">123</span>. Pick <span class="mono">CR-OP1</span> for the control room.
         Accounts belong to posts, not people, so transfers need no new accounts.</div>
       <div class="small muted" style="margin-top:12px"><a href="/">← About the system</a> · <a href="/field/">Field app</a></div></form></div>`;
     $("#lpin").focus();

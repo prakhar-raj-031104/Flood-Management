@@ -396,7 +396,7 @@
       <label class="f">${t("phoneLabel")}</label><input class="in" id="sl" maxlength="60" placeholder="Redmi 9A">
       ${err ? `<div class="callout bad" style="margin-top:12px">${esc(err)}</div>` : ""}
       <button class="big" style="margin-top:18px" type="submit">${t("login")}</button></form>
-      <p class="small faint" style="margin-top:16px">Demo: FT-GOGRI-1 / FT-ALAULI-1 PIN 4444 · PHC-GOGRI PIN 5555 · CO-GOGRI PIN 3333</p>`, { nav: false });
+      <p class="small faint" style="margin-top:16px">Demo: every post uses PIN 123 · e.g. FT-GOGRI-1, PHC-GOGRI</p>`, { nav: false });
     root.querySelector("#setup").addEventListener("submit", async (e) => {
       e.preventDefault();
       const code = root.querySelector("#sp").value.trim().toUpperCase(), pin = root.querySelector("#spin").value;
@@ -417,7 +417,7 @@
   function renderLock(err) {
     chrome(`<div class="center" style="margin-top:20px"><div style="font-size:40px">🔒</div><h1>${t("enterPin")}</h1>
       <div class="muted small">${esc(S.device.post)} · ${t("unlockNote")}</div>
-      <div class="dots">${[0, 1, 2, 3].map((i) => `<span class="${S.pin.length > i ? "on" : ""}"></span>`).join("")}</div>
+      <div class="dots">${[...Array(S.device.pinLen || 4).keys()].map((i) => `<span class="${S.pin.length > i ? "on" : ""}"></span>`).join("")}</div>
       ${err ? `<div class="callout bad">${t("wrongPin")}</div>` : ""}
       <div class="pinpad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, "", 0, "⌫"].map((k) => k === "" ? "<span></span>" : `<button data-a="pin" data-k="${k}">${k}</button>`).join("")}</div></div>`, { nav: false });
   }
@@ -652,10 +652,11 @@
     async pin(el) {
       const k = el.dataset.k;
       if (k === "⌫") S.pin = S.pin.slice(0, -1); else if (S.pin.length < 8) S.pin += k;
-      if (S.pin.length >= 4) {
+      const need = S.device.pinLen || 4;
+      if (S.pin.length >= need) {
         const ok = (await sha256(`${S.device.salt}:${S.pin}`)) === S.device.pinHash;
         if (ok) { S.pin = ""; S.unlocked = true; render(); trySync(); return; }
-        if (S.pin.length >= 4 && S.pin.length === (S.device.pinLen || 4)) { S.pin = ""; return renderLock(true); }
+        S.pin = ""; return renderLock(true);
       }
       renderLock();
     },

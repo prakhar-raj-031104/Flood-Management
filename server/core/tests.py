@@ -54,13 +54,13 @@ class Base(TestCase):
         self.assertFalse(res["rejected"], res)
         return Task.objects.get(id=tid)
 
-    def console(self, code="CR-OP1", pin="1234"):
+    def console(self, code="CR-OP1", pin="123"):
         c = Client()
         r = c.post("/api/login", json.dumps({"post": code, "pin": pin}), content_type="application/json")
         self.assertEqual(r.status_code, 200, r.content)
         return c
 
-    def phone(self, code="FT-GOGRI-1", pin="4444"):
+    def phone(self, code="FT-GOGRI-1", pin="123"):
         c = Client()
         device_id = str(uuid.uuid4())
         r = c.post("/api/field/register", json.dumps({"post": code, "pin": pin, "device_id": device_id}), content_type="application/json")
@@ -368,7 +368,7 @@ class ConsoleApiTests(Base):
         c = Client()
         for _ in range(5):
             self.assertEqual(c.post("/api/login", json.dumps({"post": "CR-OP1", "pin": "0000"}), content_type="application/json").status_code, 401)
-        r = c.post("/api/login", json.dumps({"post": "CR-OP1", "pin": "1234"}), content_type="application/json")
+        r = c.post("/api/login", json.dumps({"post": "CR-OP1", "pin": "123"}), content_type="application/json")
         self.assertEqual(r.status_code, 401)
         self.assertIn("Too many", r.json()["error"])
 
@@ -376,9 +376,9 @@ class ConsoleApiTests(Base):
         c = Client(enforce_csrf_checks=True)
         c.get("/console/")
         token = c.cookies["csrftoken"].value
-        r = c.post("/api/login", json.dumps({"post": "CR-OP1", "pin": "1234"}), content_type="application/json")
+        r = c.post("/api/login", json.dumps({"post": "CR-OP1", "pin": "123"}), content_type="application/json")
         self.assertEqual(r.status_code, 403)
-        r = c.post("/api/login", json.dumps({"post": "CR-OP1", "pin": "1234"}), content_type="application/json", HTTP_X_CSRFTOKEN=token)
+        r = c.post("/api/login", json.dumps({"post": "CR-OP1", "pin": "123"}), content_type="application/json", HTTP_X_CSRFTOKEN=token)
         self.assertEqual(r.status_code, 200)
 
     def test_unauthenticated_api_is_refused(self):
@@ -388,7 +388,7 @@ class ConsoleApiTests(Base):
 
     def test_only_control_room_assigns(self):
         r = self.new_request()
-        co = self.console("CO-GOGRI", "3333")
+        co = self.console("CO-GOGRI", "123")
         res = co.post("/api/events", json.dumps({"events": [{"id": eid(), "type": "task.created", "payload": {
             "task_id": eid(), "request_id": str(r.id), "kind": "boat_rescue", "post": "CO-GOGRI"}}]}), content_type="application/json")
         self.assertEqual(res.status_code, 400)
@@ -407,8 +407,8 @@ class ConsoleApiTests(Base):
         self.assertLess(timezone.now() - Request.objects.get(id=rid).created_at, timedelta(minutes=1))
 
     def test_vulnerable_register_is_restricted_and_logged(self):
-        self.assertEqual(self.console("CO-GOGRI", "3333").get("/api/vulnerable").status_code, 403)
-        phc = self.console("PHC-GOGRI", "5555")
+        self.assertEqual(self.console("CO-GOGRI", "123").get("/api/vulnerable").status_code, 403)
+        phc = self.console("PHC-GOGRI", "123")
         people = phc.get("/api/vulnerable").json()["people"]
         self.assertTrue(people)
         self.assertTrue(all(p["location"]["block_code"] == "5" for p in people))
@@ -417,7 +417,7 @@ class ConsoleApiTests(Base):
     def test_request_detail_hides_linked_person_from_unrelated_post(self):
         vp = VulnerablePerson.objects.filter(location__code__startswith="5").first()
         r = self.new_request(vulnerable_person=vp.code)
-        d = self.console("CO-GOGRI", "3333").get(f"/api/requests/{r.id}").json()
+        d = self.console("CO-GOGRI", "123").get(f"/api/requests/{r.id}").json()
         self.assertEqual(d["vulnerable_person"], {"restricted": True})
         d = self.console().get(f"/api/requests/{r.id}").json()
         self.assertEqual(d["vulnerable_person"]["name"], vp.name)
@@ -457,4 +457,4 @@ class CommandTests(Base):
     def test_set_pin(self):
         call_command("set_pin", "CR-OP1", "--pin", "8642", verbosity=0)
         self.assertTrue(Post.objects.get(code="CR-OP1").check_pin("8642"))
-        self.assertFalse(Post.objects.get(code="CR-OP1").check_pin("1234"))
+        self.assertFalse(Post.objects.get(code="CR-OP1").check_pin("123"))

@@ -51,15 +51,18 @@ Open <http://127.0.0.1:8000>. The landing page links to both apps:
 
 ### Demo logins
 
-| Post | PIN | Role |
-|---|---|---|
-| `CR-OP1`, `CR-OP2` | 1234 | Control room operators |
-| `CR-HEAD` | 1111 | Control room in-charge |
-| `SDO-SADAR`, `SDO-GOGRI` | 2222 | Sub-divisional officers |
-| `CO-GOGRI` (and other COs) | 3333 | Circle officers |
-| `FT-GOGRI-1`, `FT-ALAULI-1` | 4444 | Circle field teams (field app) |
-| `PHC-GOGRI` (and other PHCs) | 5555 | Health posts |
-| Department desks (`WRD-EE`, `PHED-EE`, `SDRF-1`, …) | 6666 | Line departments and SDRF |
+**Every demo post uses PIN `123`.**
+
+| Post | Role |
+|---|---|
+| `CR-OP1`, `CR-OP2`, `CR-HEAD` | Control room operators and in-charge |
+| `SDO-SADAR`, `SDO-GOGRI` | Sub-divisional officers |
+| `CO-GOGRI` (and other COs) | Circle officers |
+| `FT-GOGRI-1`, `FT-ALAULI-1` | Circle field teams (field app) |
+| `PHC-GOGRI` (and other PHCs), `CIVIL-SURGEON` | Health posts |
+| Department desks (`WRD-EE`, `PHED-EE`, `SDRF-1`, …) | Line departments and SDRF |
+
+Before real use, change every PIN with `set_pin`. Real PINs must have 4–8 digits.
 
 After 5 wrong PINs, a post is locked for 5 minutes.
 
@@ -71,7 +74,7 @@ Open two browser windows side by side.
 
 **Field phone, with no signal**
 
-1. Open `/field/` and log in as `FT-GOGRI-1`, PIN `4444`.
+1. Open `/field/` and log in as `FT-GOGRI-1`, PIN `123`.
 2. Tap the green **Signal** button at the top and choose **No signal**.
 3. Tap **🆘 Report an emergency** (tap **English** at the top if the app is in Hindi). Choose *People stranded by water*. Choose the village Mahesh Khunt (Gogri › Jamalpur panchayat). Choose 3 people and *Pregnant woman*, then send.
    The report is saved on the phone and shows *waiting to send*. The app offers a coded SMS as a fallback.
@@ -79,14 +82,14 @@ Open two browser windows side by side.
 
 **Control room**
 
-5. Open `/console/` and log in as `CR-OP1`, PIN `1234`.
+5. Open `/console/` and log in as `CR-OP1`, PIN `123`.
    The new request is at the top of **Home**, marked *Life-threatening*. A pregnant woman raises the priority by rule.
 6. Open it. The system suggests a **boat rescue** (the nearest free boat) and **medical support** (PHC Gogri). Tick both and click **Assign selected tasks**.
 
 **Field teams finish the work**
 
 7. On the field phone, open the boat task: **Accepted → On the way → Reached → Done**.
-8. In a private window, log in to `/field/` as `PHC-GOGRI`, PIN `5555`, and complete the medical task the same way.
+8. In a private window, log in to `/field/` as `PHC-GOGRI`, PIN `123`, and complete the medical task the same way.
 9. When the last task is done, the phone asks: *Was help received and confirmed?* Choose **Yes, the beneficiary confirmed**. The request closes on the console.
 
 **Extra things to try**

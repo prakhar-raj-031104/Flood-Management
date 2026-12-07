@@ -56,10 +56,9 @@ BOATMEN = ["Ramesh Sahni", "Bhola Mallah", "Sunil Sahni", "Rajkumar Nishad", "Mo
            "Santosh Sahni", "Prakash Nishad", "Jitendra Sahni"]
 
 PIN_NOTE = """Demo PINs (change before any real use):
-  control room   CR-HEAD 1111, CR-OP1 / CR-OP2 1234
-  subdivision    SDO-SADAR / SDO-GOGRI 2222
-  circle officer CO-<BLOCK> 3333     field team FT-GOGRI-1 / FT-ALAULI-1 4444
-  health         PHC-<BLOCK> 5555    department desks 6666"""
+  Every demo post uses PIN 123 (DEMO_PIN) so testers need to remember one number.
+  Change them with `python manage.py set_pin <POST>` before real use."""
+DEMO_PIN = "123"
 
 
 class Command(BaseCommand):
@@ -127,7 +126,7 @@ class Command(BaseCommand):
         def post(code, name, hi, level, dept, pin, area=None, parent=None, phone="", holder=""):
             p = Post(code=code, name=name, name_hi=hi, level=level, department=dept, area=area, parent=parent,
                      phone=phone, holder=holder)
-            p.set_pin(pin)
+            p.set_pin(DEMO_PIN)  # one easy PIN for testing; rotate with set_pin before real use
             p.save()
             return p
 
