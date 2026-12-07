@@ -51,6 +51,14 @@ EVENT_TYPES = {
 }
 
 
+_PLAIN = {"assigned": "assigned", "accepted": "accepted", "en_route": "on the way", "reached": "reached",
+          "done": "done", "cancelled": "cancelled"}
+
+
+def _plain(status):
+    return _PLAIN.get(status, str(status).replace("_", " "))
+
+
 def _uuid(value):
     try:
         return uuid.UUID(str(value))
@@ -407,14 +415,15 @@ def h_task_status(ev, p, t):
     when = (ev.device_time or t).astimezone(timezone.get_current_timezone()).strftime("%H:%M")
     if task.status in ("done", "cancelled") and new != task.status:
         task.conflict = True
-        task.conflict_note = f"{_label(who)} sent '{new}' at {when}, but the task is already {task.status}."
+        task.conflict_note = (f"{_label(who)} sent \"{_plain(new)}\" at {when}, but this task is already "
+                              f"{_plain(task.status)}. Check with the team.")
         task.save()
         return
     if TASK_RANK.get(new, 0) < TASK_RANK.get(task.status, 0) and task.status_device and who != task.status_device:
         task.conflict = True
         task.conflict_note = (
-            f"Clash: {_label(who)} says '{new}' (at {when}) but {_label(task.status_device)} already said '{task.status}'. "
-            "Both updates are kept in the log; confirm the true status."
+            f"Two phones disagree: {_label(who)} says \"{_plain(new)}\" ({when}), but {_label(task.status_device)} "
+            f"already said \"{_plain(task.status)}\". Call the team and confirm which is true."
         )
         task.save()
         return

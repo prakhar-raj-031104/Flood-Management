@@ -173,27 +173,35 @@ def attention(now=None):
             if over > 0:
                 items.append({"kind": "unassigned", "priority": r.priority, "minutes": int(over),
                               "request_id": str(r.id), "ref": r.ref,
-                              "text": f"{r.ref} has no task assigned", "where": r.location.label()})
+                              "text": f"{r.ref}: no team has been sent yet", "action": "Open it and assign a team",
+                              "where": r.location.label()})
         if not r.verified_method and r.source != "field":
             age = (now - r.created_at).total_seconds() / 60
             if age > limit["assign"] * 2:
                 items.append({"kind": "unverified", "priority": r.priority, "minutes": int(age),
                               "request_id": str(r.id), "ref": r.ref,
-                              "text": f"{r.ref} not yet verified", "where": r.location.label()})
+                              "text": f"{r.ref}: report not checked yet", "action": "Call the caller back to confirm it",
+                              "where": r.location.label()})
     for t in Task.objects.filter(status__in=["assigned", "accepted", "en_route", "reached"], daily_for__isnull=True).select_related("request", "post", "location"):
         od = task_overdue(t, now)
         if od:
-            label = "not accepted" if od[0] == "not_accepted" else f"stuck at '{t.status.replace('_', ' ')}'"
+            kind_name = profiles.task_kind(t.kind)["name"]
+            if od[0] == "not_accepted":
+                text, action = f"{kind_name}: {t.post.code} has not replied", "Call the team or give the task to another team"
+            else:
+                last = {"accepted": "accepted", "en_route": "on the way", "reached": "reached"}.get(t.status, t.status)
+                text, action = f"{kind_name}: no update from {t.post.code} since \"{last}\"", "Call the team for an update"
             items.append({"kind": od[0], "priority": t.priority, "minutes": od[1],
                           "request_id": str(t.request_id) if t.request_id else None,
                           "ref": t.request.ref if t.request_id else t.ref, "task_ref": t.ref,
-                          "text": f"{t.ref} {profiles.task_kind(t.kind)['name']} ({t.post.code}) {label}",
+                          "text": text, "action": action,
                           "where": t.location.label() if t.location else ""})
     for t in Task.objects.filter(conflict=True).select_related("request", "location"):
         items.append({"kind": "conflict", "priority": t.priority, "minutes": 0,
                       "request_id": str(t.request_id) if t.request_id else None,
                       "ref": t.request.ref if t.request_id else t.ref, "task_ref": t.ref,
-                      "text": t.conflict_note, "where": t.location.label() if t.location else ""})
+                      "text": t.conflict_note, "action": "Open it and confirm the true status",
+                      "where": t.location.label() if t.location else ""})
     order = {"conflict": 0, "unassigned": 1, "not_accepted": 2, "not_moving": 3, "unverified": 4}
     items.sort(key=lambda i: (PRIORITY_RANK[i["priority"]], order[i["kind"]], -i["minutes"]))
     return items

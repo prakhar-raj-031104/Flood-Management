@@ -2,103 +2,116 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aapda Setu · Flood and disaster coordination for Khagaria</title>
+<title>Aapda Setu · Flood help for Khagaria</title>
 <link rel="icon" href="{% static 'field/icon.svg' %}">
 <style>
   :root { --ink:#0f172a; --ink2:#475569; --line:#e2e8f0; --accent:#0e7490; font-family:"Inter","Segoe UI",system-ui,sans-serif; }
   * { box-sizing:border-box; } body { margin:0; color:var(--ink); background:#f8fafc; line-height:1.55; }
-  header { background:radial-gradient(circle at 20% 10%, #155e75, #0b1220 65%); color:#e2e8f0; padding:56px 24px 64px; }
-  .wrap { max-width:1080px; margin:0 auto; }
-  h1 { font-size:40px; margin:0 0 8px; color:#fff; letter-spacing:-.5px; }
-  .tag { display:inline-block; background:#fbbf24; color:#422006; font-weight:700; font-size:12px; padding:3px 10px; border-radius:999px; margin-bottom:16px; }
-  .lead { font-size:18px; max-width:720px; color:#cbd5e1; }
-  .cta { display:flex; gap:12px; margin-top:26px; flex-wrap:wrap; }
-  .cta a { padding:13px 20px; border-radius:10px; font-weight:700; text-decoration:none; }
-  .cta .p { background:#22d3ee; color:#062a33; } .cta .s { background:#1e293b; color:#e2e8f0; border:1px solid #334155; }
-  section { padding:44px 24px; } h2 { font-size:24px; margin:0 0 18px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
-  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px; }
-  .card h3 { margin:0 0 6px; font-size:16px; } .card p { margin:0; color:var(--ink2); font-size:14px; }
-  ol.flow { counter-reset:s; list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
-  ol.flow li { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 14px 14px 52px; position:relative; font-size:14px; color:var(--ink2); }
-  ol.flow li b { color:var(--ink); display:block; }
-  ol.flow li::before { counter-increment:s; content:counter(s); position:absolute; left:14px; top:14px; width:26px; height:26px; border-radius:50%; background:var(--accent); color:#fff; display:grid; place-items:center; font-weight:700; font-size:13px; }
-  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:14px; }
-  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); } th { background:#f1f5f9; font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink2); }
-  .b { display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; }
-  .full { background:#dcfce7; color:#166534; } .pilot { background:#fef9c3; color:#854d0e; } .draft { background:#f1f5f9; color:#475569; }
-  .demo { background:#ecfeff; border:1px solid #a5f3fc; border-radius:12px; padding:18px 20px; }
-  .demo code { background:#fff; border:1px solid #cffafe; padding:1px 6px; border-radius:4px; }
-  footer { padding:28px 24px; color:var(--ink2); font-size:13px; border-top:1px solid var(--line); }
-  .arch { display:grid; gap:10px; } .arch .row { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
-  .arch .box { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px; text-align:center; font-size:13px; color:var(--ink2); }
-  .arch .box b { display:block; color:var(--ink); } .arch .core { border:2px solid #0891b2; background:#ecfeff; }
-  @media (max-width:700px) { .arch .row { grid-template-columns:1fr; } h1 { font-size:30px; } }
+  .wrap { max-width:980px; margin:0 auto; padding:0 24px; }
+  header { background:linear-gradient(160deg,#0e7490,#0b1220 70%); color:#e2e8f0; padding:48px 0 56px; text-align:center; }
+  .tag { display:inline-block; background:#fbbf24; color:#422006; font-weight:700; font-size:12px; padding:3px 12px; border-radius:999px; margin-bottom:14px; }
+  h1 { font-size:42px; margin:0 0 10px; color:#fff; letter-spacing:-.5px; }
+  .lead { font-size:20px; max-width:640px; margin:0 auto; color:#e2e8f0; }
+  .choose { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:-34px auto 0; max-width:820px; }
+  .door { display:block; background:#fff; border:2px solid var(--line); border-radius:16px; padding:22px 24px; text-decoration:none; color:var(--ink); box-shadow:0 10px 30px rgba(15,23,42,.08); transition:border-color .15s, transform .15s; }
+  .door:hover { border-color:var(--accent); transform:translateY(-2px); }
+  .door .ic { font-size:38px; } .door h2 { margin:6px 0 4px; font-size:21px; }
+  .door p { margin:0 0 12px; color:var(--ink2); }
+  .door .go { display:inline-block; background:var(--accent); color:#fff; font-weight:700; padding:10px 16px; border-radius:10px; }
+  .door .login { display:block; margin-top:10px; font-size:13px; color:var(--ink2); }
+  code { background:#f1f5f9; border:1px solid var(--line); padding:1px 6px; border-radius:5px; font-size:13px; }
+  section { padding:44px 0 8px; } h3.t { font-size:24px; margin:0 0 6px; text-align:center; } .sub { text-align:center; color:var(--ink2); margin:0 0 22px; }
+  .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .step { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px; text-align:center; position:relative; }
+  .step .e { font-size:34px; } .step b { display:block; font-size:16px; margin:6px 0 4px; } .step span { color:var(--ink2); font-size:14px; }
+  .step .n { position:absolute; top:10px; left:12px; font-weight:800; color:#94a3b8; font-size:13px; }
+  .why { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .why div { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px; }
+  .why b { display:block; font-size:16px; margin-bottom:4px; } .why span { color:var(--ink2); font-size:14px; }
+  .demo { background:#ecfeff; border:1px solid #a5f3fc; border-radius:14px; padding:20px 24px; }
+  .demo ol { margin:0; padding-left:22px; } .demo li { margin:6px 0; }
+  details.tech { margin:40px 0 0; background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 20px; }
+  details.tech summary { cursor:pointer; font-weight:700; color:var(--ink2); }
+  details.tech ul { color:var(--ink2); font-size:14px; } details.tech li { margin:6px 0; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin-top:8px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; } th { color:var(--ink2); font-size:12px; text-transform:uppercase; }
+  footer { padding:32px 0; color:var(--ink2); font-size:13px; text-align:center; }
+  @media (max-width:760px) { .choose, .why { grid-template-columns:1fr; } .steps { grid-template-columns:1fr 1fr; } h1 { font-size:32px; } .lead { font-size:17px; } }
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <span class="tag">WORKING PROTOTYPE · SAMPLE AND DRILL DATA</span>
-  <h1>Aapda Setu <span style="font-weight:500;color:#a5f3fc">आपदा सेतु</span></h1>
-  <p class="lead">An offline-first system that follows every flood request in Khagaria from report to resolution, with a responsible post named at every step. Built for Problem Statement 4 of the District Magistrate, Khagaria (Letter No. 305, 7 November 2026).</p>
-  <div class="cta"><a class="p" href="/console/">Open control room console →</a><a class="s" href="/field/">Open field app (Hindi / English)</a></div>
+  <span class="tag">DEMO · SAMPLE DATA</span>
+  <h1>Aapda Setu · आपदा सेतु</h1>
+  <p class="lead">Helps the Khagaria control room send the right help to people during floods, and makes sure no request is forgotten.</p>
 </div></header>
 
-<section><div class="wrap">
-  <h2>Show the statement's own example in two minutes</h2>
-  <div class="demo">
-    <ol style="margin:0;padding-left:20px">
-      <li>Open the <a href="/field/">field app</a>, log in as <code>FT-GOGRI-1</code> with PIN <code>4444</code>.</li>
-      <li>Set the signal to <b>No signal</b>. Report: people stranded → Gogri › Jamalpur › Mahesh Khunt → 1 person, pregnant woman → save. It is kept on the phone.</li>
-      <li>Set the signal back to <b>Normal</b>. Open the <a href="/console/">console</a> as <code>CR-OP1</code> / <code>1234</code>: the request is there, life-threatening by rule.</li>
-      <li>Open it. It is split into a boat task and a medical task, with the nearest free boat and medical team suggested. Assign both.</li>
-      <li>On the phone, tap the boat task: accepted, on the way, reached, done. Log in a second phone (another browser) as <code>PHC-GOGRI</code> / <code>5555</code> for the medical task. The request closes when help is confirmed.</li>
-    </ol>
+<div class="wrap">
+  <div class="choose">
+    <a class="door" href="/console/">
+      <div class="ic">🖥️</div>
+      <h2>Control room</h2>
+      <p>For staff at the district control room. See every emergency and send teams.</p>
+      <span class="go">Open control room →</span>
+      <span class="login">Demo login: <code>CR-OP1</code> PIN <code>1234</code></span>
+    </a>
+    <a class="door" href="/field/">
+      <div class="ic">📱</div>
+      <h2>Field team phone</h2>
+      <p>For teams in the villages. Report emergencies and update your tasks, even with no signal.</p>
+      <span class="go">Open phone app →</span>
+      <span class="login">Demo login: <code>FT-GOGRI-1</code> PIN <code>4444</code></span>
+    </a>
   </div>
-</div></section>
 
-<section style="padding-top:0"><div class="wrap">
-  <h2>How a request moves</h2>
-  <ol class="flow">
-    <li><b>Intake</b>An operator logs a call in under 60 seconds, or a field officer files a report offline, or a coded SMS arrives.</li>
-    <li><b>Verification</b>The nearest field post confirms it, or the control room calls back.</li>
-    <li><b>Triage</b>A rule sets the priority from the category and the person's vulnerability. The operator can override it, with a reason.</li>
-    <li><b>Tasking</b>The request is split into tasks, each owned by one post in one department.</li>
-    <li><b>Dispatch</b>A named boat, team or vehicle is attached, nearest free one first, and released when the task closes.</li>
-    <li><b>Updates</b>Accepted, on the way, reached, done: three taps on the phone, offline.</li>
-    <li><b>Resolution</b>The request closes only when the beneficiary or the field officer confirms help arrived. The record shows who.</li>
-    <li><b>Escalation</b>A task not accepted or not moving within its time limit rises to the head of the console.</li>
-  </ol>
-</div></section>
+  <section>
+    <h3 class="t">How it works</h3>
+    <p class="sub">Every emergency goes through the same four steps.</p>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><div class="e">📞</div><b>Someone reports</b><span>A phone call, a field team's phone, or an SMS.</span></div>
+      <div class="step"><span class="n">2</span><div class="e">🚤</div><b>Control room sends help</b><span>The system suggests the nearest boat, doctor or team.</span></div>
+      <div class="step"><span class="n">3</span><div class="e">📍</div><b>Team updates on the way</b><span>"Accepted", "On the way", "Reached", "Done", in three taps.</span></div>
+      <div class="step"><span class="n">4</span><div class="e">✅</div><b>Closed when help arrives</b><span>Only after the person helped confirms it.</span></div>
+    </div>
+  </section>
 
-<section style="padding-top:0"><div class="wrap">
-  <h2>Architecture</h2>
-  <div class="arch">
-    <div class="row"><div class="box"><b>Control room call log</b>operators log helpline calls</div><div class="box"><b>Field phone app</b>works offline, syncs later, or coded SMS</div><div class="box"><b>Department desks</b>health, police, PHED and others</div></div>
-    <div class="box"><b>Sync and intake interface</b>batches of events, each with an id made on the client, so a resend is always safe</div>
-    <div class="box core"><b>Append-only event log</b>every update is appended, never overwritten; every screen is computed from the log and can be rebuilt from it</div>
-    <div class="row"><div class="box"><b>Console</b>pending, overdue, unassigned</div><div class="box"><b>Daily situation report</b>figures from live operations</div><div class="box"><b>Paper fallback</b>printed pending list at fixed intervals</div></div>
-  </div>
-</div></section>
+  <section>
+    <h3 class="t">Why it works in a flood</h3>
+    <p class="sub">Built for Khagaria's real conditions.</p>
+    <div class="why">
+      <div><b>📵 Works without signal</b><span>The phone saves the report and sends it by itself when the network comes back. SMS works as a backup.</span></div>
+      <div><b>🔔 Nothing is forgotten</b><span>If a team does not reply or move in time, it shows up at the top of the control room screen.</span></div>
+      <div><b>👤 Someone is always responsible</b><span>Every task has one named post, and every action is recorded with who did it and when.</span></div>
+    </div>
+  </section>
 
-<section style="padding-top:0"><div class="wrap">
-  <h2>Hazard profiles: a new disaster is configuration, not code</h2>
-  <table><thead><tr><th>Hazard</th><th>Season in Bihar</th><th>Categories</th><th>Status</th></tr></thead><tbody>
-  {% for p in profiles %}<tr><td><b>{{ p.name }}</b> · {{ p.name_hi }}</td><td>{{ p.season }}</td><td>{% for c in p.categories %}{{ c.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</td><td><span class="b {{ p.status }}">{{ p.status }}</span></td></tr>{% endfor %}
-  </tbody></table>
-</div></section>
+  <section>
+    <h3 class="t">Try it in 2 minutes</h3>
+    <p class="sub">Open the phone app and the control room side by side.</p>
+    <div class="demo"><ol>
+      <li>Open the <a href="/field/">phone app</a> and log in as <code>FT-GOGRI-1</code>, PIN <code>4444</code>. Tap <b>English</b> if you prefer.</li>
+      <li>Tap the green <b>Signal</b> button and choose <b>No signal</b>. Report a pregnant woman stranded by water in the village Mahesh Khunt. The phone keeps it.</li>
+      <li>Set the signal back to <b>Normal</b>. The report is sent by itself.</li>
+      <li>Open the <a href="/console/">control room</a> as <code>CR-OP1</code>, PIN <code>1234</code>. The report is at the top. Open it, tick the suggested boat and doctor, and click <b>Assign</b>.</li>
+      <li>On the phone, open the task and tap through to <b>Done</b>. When help is confirmed, the request closes.</li>
+    </ol></div>
+  </section>
 
-<section style="padding-top:0"><div class="wrap">
-  <h2>Built for Khagaria's ground conditions</h2>
-  <div class="grid">
-    <div class="card"><h3>No signal is normal</h3><p>Every phone screen reads from local storage. Updates queue and sync in small gzip batches; the most urgent go by coded SMS.</p></div>
-    <div class="card"><h3>Clashes are shown, never lost</h3><p>Two officers updating one task offline both land in the log. The console shows the clash and an operator confirms the truth.</p></div>
-    <div class="card"><h3>Places by local name</h3><p>Block › panchayat › village › tola pick-lists in Hindi and English, with access status: by road, boat only, cut off.</p></div>
-    <div class="card"><h3>Sensitive data, minimum fields</h3><p>Vulnerable-person records are visible only to permitted posts, and every view is logged.</p></div>
-    <div class="card"><h3>Posts, not people</h3><p>Accounts belong to posts in the alert chain. A shift handover screen lists every open item. Lost phones are revoked.</p></div>
-    <div class="card"><h3>Reports from operations</h3><p>Camps, kitchens, meals and boats in the daily report come straight from operational data.</p></div>
-  </div>
-</div></section>
-<footer><div class="wrap">Prototype by IIT Bhilai for the District Magistrate, Khagaria. Locations, posts, boats and people are sample data, to be replaced by the district's lists in week one. Not for operational use before the district's drill.</div></footer>
+  <details class="tech">
+    <summary>Technical details (for reviewers)</summary>
+    <ul>
+      <li><b>Event log.</b> Every action is saved as a record that is never changed. All screens are calculated from it, so the full history can be checked and rebuilt.</li>
+      <li><b>Offline phone app.</b> Reports wait in an outbox on the phone and are sent in small compressed batches. Each one carries an id made on the phone, so a repeated send is never counted twice.</li>
+      <li><b>Rules for priority.</b> Each emergency type has a base priority. A pregnant woman, an infant or a sick person raises it. Each priority has time limits for replying and moving.</li>
+      <li><b>Logins belong to posts</b> (CO Gogri, PHC Gogri), not to people. A lost phone can be switched off from the control room. Records of vulnerable people are restricted, and every view is logged.</li>
+      <li><b>Other disasters.</b> The same system handles other disasters by switching the hazard type:
+        <table><thead><tr><th>Hazard</th><th>Season</th><th>Emergency types</th></tr></thead><tbody>
+        {% for p in profiles %}<tr><td><b>{{ p.name }}</b> · {{ p.name_hi }}</td><td>{{ p.season }}</td><td>{% for c in p.categories %}{{ c.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</td></tr>{% endfor %}
+        </tbody></table></li>
+    </ul>
+  </details>
+</div>
+
+<footer><div class="wrap">Prototype by IIT Bhilai for the District Magistrate, Khagaria (Problem Statement 4). All places, people, boats and phone numbers are sample data.</div></footer>
 </body>
 </html>

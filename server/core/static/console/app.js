@@ -186,9 +186,9 @@
     app.innerHTML = `<div class="shell">
       <header class="top">
         <div class="brand"><div class="logo">🌊</div><div>Aapda Setu<small>Khagaria district control room · आपदा सेतु</small></div></div>
-        <span class="pill drill-ribbon" title="All data shown is sample and drill data">DRILL / DEMO DATA</span>
+        <span class="pill drill-ribbon" title="All data shown is made-up sample data">DEMO · SAMPLE DATA</span>
         <div class="grow"></div>
-        <label class="row small" style="color:#94a3b8">Hazard profile
+        <label class="row small" style="color:#94a3b8" title="Each disaster type has its own emergency list and time limits">Disaster type
           <select id="hazardSel" ${isCR() ? "" : "disabled"} aria-label="Active hazard profile">
             ${Object.values(S.boot.profiles.profiles).map((p) => `<option value="${p.code}" ${p.code === prof.code ? "selected" : ""}>${esc(p.name)} · ${esc(p.name_hi)}${p.status !== "full" ? ` (${p.status})` : ""}</option>`).join("")}
           </select></label>
@@ -200,7 +200,7 @@
       <main class="main" id="main"></main></div>`;
     $("#hazardSel").addEventListener("change", (e) => {
       const h = e.target.value;
-      modal("Switch hazard profile", `<p>Switch the active profile to <b>${esc(P(h).name)}</b>? New calls will use its categories, forms and time limits. Existing requests keep their own profile.</p>`,
+      modal("Switch disaster type", `<p>Switch to <b>${esc(P(h).name)}</b>? New calls will use its categories, forms and time limits. Existing requests keep their own profile.</p>`,
         { okText: "Switch", onOk: async () => { await send([ev("profile.activated", { hazard: h })], `${P(h).name} profile active`); S.boot.active_hazard = h; shell(); route(); } });
       e.target.value = S.boot.active_hazard;
     });
@@ -279,7 +279,7 @@
     draw(main) {
       const st = S.state, k = st.kpis;
       main.innerHTML = `
-      <div class="page-head"><div><h1>Control room</h1><div class="sub">${esc(P(st.active_hazard).name)} profile active · ${k.received_today} requests today · ${k.resolved_today} closed with confirmation</div></div>
+      <div class="page-head"><div><h1>Control room</h1><div class="sub">${esc(P(st.active_hazard).name)} · ${k.received_today} reports today · ${k.resolved_today} closed after help arrived</div></div>
         <div class="grow"></div><a class="btn primary lg" href="#/intake">📞 Log a call <span class="faint" style="color:#a5f3fc">F2</span></a></div>
       ${localStorage.getItem("guideHidden") ? "" : `<div class="card guide" id="guide">
         <div class="row between"><b>How this works: one emergency, four steps</b><button class="btn sm ghost" data-act="hideGuide" aria-label="Hide guide">Hide ✕</button></div>
@@ -287,7 +287,7 @@
           <li><span class="n">1</span><div><b>A report comes in</b><small>A phone call (press <kbd>F2</kbd>), a field phone, or an SMS. Phones without signal send it later on their own.</small></div></li>
           <li><span class="n">2</span><div><b>Check and assign</b><small>Open the request. The system suggests the nearest boat, medical team or post. Tick and assign.</small></div></li>
           <li><span class="n">3</span><div><b>Teams update from the field</b><small>Accepted → on the way → reached → done. Late tasks rise to <i>Needs attention now</i>.</small></div></li>
-          <li><span class="n">4</span><div><b>Close with confirmation</b><small>When the person helped confirms, close the request. Everything is kept in the history.</small></div></li>
+          <li><span class="n">4</span><div><b>Close when help arrives</b><small>When the person helped confirms, click <i>Close: help received</i>. Everything is kept in the history.</small></div></li>
         </ol></div>`}
       <div class="kpis">
         <a href="#/requests" class="card kpi ${k.life_threatening ? "alert" : ""}" title="Open the request list"><div class="v">${k.life_threatening}</div><div class="l">Life-threatening open</div></a>
@@ -299,7 +299,7 @@
       </div>
       <div class="grid g-main">
         <div class="stack">
-          <div class="card" id="attn"><h2>🚨 Needs attention now <span class="faint small">late, unassigned or clashing. Click a row to act on it.</span></h2>
+          <div class="card" id="attn"><h2>🚨 Needs attention now <span class="faint small">problems to fix, most urgent first. Click one to open it.</span></h2>
             <div>${st.attention.length ? st.attention.map(attRow).join("") : `<div class="empty">Nothing overdue. Every open task is moving within its time limit.</div>`}</div></div>
           <div class="card"><h2>Open requests <span class="faint small">by priority, then age</span><span class="grow"></span><a class="small" href="#/requests" style="margin-left:auto">All requests →</a></h2>
             ${requestTable(st.requests)}</div>
@@ -313,12 +313,12 @@
   };
 
   const ATT_ICON = { conflict: "⚡", unassigned: "⏳", not_accepted: "📵", not_moving: "🐢", unverified: "❓" };
-  const ATT_LABEL = { conflict: "Clashing field updates", unassigned: "No task assigned", not_accepted: "Not accepted", not_moving: "Not moving", unverified: "Not verified" };
+  const ATT_LABEL = { conflict: "Phones disagree", unassigned: "No team sent", not_accepted: "Team not replying", not_moving: "No update", unverified: "Not checked" };
   function attRow(a) {
     return `<div class="att ${a.priority} ${a.kind}" data-go="${a.request_id ? "#/r/" + a.request_id : "#/tasks"}">
       <div class="ic">${ATT_ICON[a.kind]}</div>
-      <div class="txt"><b>${esc(a.text)}</b><span class="small muted">${esc(ATT_LABEL[a.kind])} · ${esc(a.where)}</span></div>
-      <div class="stack" style="text-align:right">${pBadge(a.priority)}${a.minutes > 0 && a.kind !== "unverified" ? `<div class="over">+${mins(a.minutes)} over</div>` : ""}</div></div>`;
+      <div class="txt"><b>${esc(a.text)}</b>${a.action ? `<span class="todo">👉 ${esc(a.action)}</span>` : ""}<span class="small muted">${esc(a.where)}</span></div>
+      <div class="stack" style="text-align:right">${pBadge(a.priority)}${a.minutes > 0 && a.kind !== "unverified" ? `<div class="over">${mins(a.minutes)} late</div>` : ""}</div></div>`;
   }
 
   function requestTable(rows, { showStatus = false } = {}) {
@@ -533,6 +533,27 @@
   };
 
   // Request detail ----------------------------------------------------
+  // Where a request stands, in the same four steps as the landing page, and what to do next.
+  function progress(r, tasks) {
+    if (r.status === "merged") return "";
+    const checked = r.verified || r.source === "field";
+    const sent = tasks.length > 0;
+    const reached = sent && tasks.every((t) => ["reached", "done"].includes(t.status));
+    const closed = r.status === "resolved";
+    const steps = [["📞", "Reported", true], ["🚤", "Team sent", sent], ["📍", "Help reached", reached], ["✅", "Closed", closed]];
+    let next = "";
+    if (!closed && isCR()) {
+      if (!sent) next = "Next: tick the suggested teams below and click <b>Assign selected tasks</b>.";
+      else if (!reached) next = "Teams are on it. Their updates appear here as they send them from the phone.";
+      else next = "Help has reached. Confirm with the person helped, then click <b>Close: help received</b>.";
+      if (!checked) next += " If you can, call the caller back and click <b>Mark as checked</b>.";
+    }
+    return `<div class="card reqsteps"><ol>${steps.map(([ic, l, ok], i) => {
+        const cur = !ok && (i === 0 || steps[i - 1][2]);
+        return `<li class="${ok ? "ok" : cur ? "cur" : ""}"><span class="dot">${ok ? "✓" : ic}</span>${l}</li>`; }).join("")}</ol>
+      ${next ? `<div class="next">👉 ${next}</div>` : ""}</div>`;
+  }
+
   VIEWS.r = {
     async render(main, id) {
       this.id = id;
@@ -555,16 +576,17 @@
       <div class="page-head"><div>
         <div class="row"><a href="#/requests" class="small">← Requests</a></div>
         <h1>${esc(r.ref)} · ${esc(r.category_name)} <span class="hi" style="font-size:16px">${esc(r.category_name_hi)}</span></h1>
-        <div class="row" style="margin-top:6px">${pBadge(r.priority)} ${sBadge(r.status)} ${hBadge(r.hazard)} ${r.verified ? `<span class="badge s-resolved">✓ verified (${esc(r.verified_method.replace("_", " "))} by ${esc(r.verified_by)})</span>` : `<span class="badge s-new">not verified</span>`}
+        <div class="row" style="margin-top:6px">${pBadge(r.priority)} ${sBadge(r.status)} ${hBadge(r.hazard)} ${r.verified ? `<span class="badge s-resolved">✓ checked (${esc(r.verified_method.replace("_", " "))} by ${esc(r.verified_by)})</span>` : `<span class="badge s-new">not checked yet</span>`}
           <span class="small muted">${SOURCE[r.source] || r.source} · logged ${dmy(r.created_at)}${r.created_by ? ` by ${esc(r.created_by)}` : ""}${r.intake_seconds ? ` in ${r.intake_seconds}s` : ""}</span></div></div>
         <div class="grow"></div>
         ${open && isCR() ? `<div class="row">
-          ${r.verified ? "" : `<button class="btn" data-act="verify">✓ Verify</button>`}
-          <button class="btn" data-act="priority">Priority</button>
-          <button class="btn" data-act="merge">Merge</button>
-          <button class="btn primary" data-act="resolve">Close with confirmation</button></div>` : ""}
+          ${r.verified ? "" : `<button class="btn" data-act="verify" title="Confirm the report is real">✓ Mark as checked</button>`}
+          <button class="btn" data-act="priority" title="Change how urgent this is">Change priority</button>
+          <button class="btn" data-act="merge" title="Join it with another report about the same emergency">Same as another report</button>
+          <button class="btn ${tasks.length && tasks.every((t) => ["reached", "done"].includes(t.status)) ? "primary" : ""}" data-act="resolve" title="Close only when the person helped confirms">✅ Close: help received</button></div>` : ""}
         ${r.status === "resolved" && isCR() ? `<button class="btn" data-act="reopen">Reopen</button>` : ""}
       </div>
+      ${progress(r, tasks)}
       ${r.status === "merged" ? `<div class="callout" style="margin-bottom:14px">Merged into <a href="#/r/${r.merged_into_id}">${esc(r.merged_into)}</a>. Its people and vulnerabilities were added there.</div>` : ""}
       ${r.status === "resolved" ? `<div class="callout ok" style="margin-bottom:14px">✅ Closed ${dmy(r.resolved_at)}. Help received, confirmed by <b>${esc(r.confirmed_by_type.replace("_", " "))}</b>${r.confirmed_by_name ? ` (${esc(r.confirmed_by_name)})` : ""}, recorded by ${esc(r.confirmed_via)}.</div>` : ""}
       <div class="grid g-detail">
@@ -582,12 +604,12 @@
               `<div class="vp-card" style="margin-top:10px"><div class="small muted">🔒 Vulnerable-person record (this view is logged)</div><b>${esc(r.vulnerable_person.name)}</b> · ${esc(r.vulnerable_person.category)} · age ${r.vulnerable_person.age ?? "?"} · ${esc(r.vulnerable_person.note)} · <a href="tel:${esc(r.vulnerable_person.contact)}">${esc(r.vulnerable_person.contact)}</a></div>`) : ""}
           </div></div>
 
-          <div class="card"><h2>Tasks <span class="faint small">one post per task · the request closes only when help is confirmed</span></h2><div class="body stack">
-            ${tasks.length ? tasks.map((t) => taskCard(t, open)).join("") : `<div class="callout warn">No task yet. Split the request below; each part goes to one post.</div>`}
+          <div class="card"><h2>Tasks <span class="faint small">each task goes to one team</span></h2><div class="body stack">
+            ${tasks.length ? tasks.map((t) => taskCard(t, open)).join("") : `<div class="callout warn">No team sent yet. Choose teams below and click <b>Assign selected tasks</b>.</div>`}
             ${cancelled.length ? `<details class="small"><summary class="faint">${cancelled.length} cancelled task(s)</summary>${cancelled.map((t) => `<div class="faint" style="margin-top:4px">${esc(t.ref)} ${esc(t.kind_name)} · ${esc(t.post)} · ${esc(t.note)}</div>`).join("")}</details>` : ""}
           </div></div>
 
-          ${open && isCR() ? `<div class="card"><h2>Split into tasks and dispatch</h2><div class="body">
+          ${open && isCR() ? `<div class="card"><h2>Send help: choose teams</h2><div class="body">
             ${pendingSugg.length ? `<table class="t" id="suggTable"><thead><tr><th></th><th>Task</th><th>Post</th><th>Resource</th></tr></thead><tbody>
               ${pendingSugg.map((s, i) => `<tr data-i="${i}"><td><input type="checkbox" checked aria-label="Include ${esc(s.name)}"></td>
                 <td><b>${esc(s.name)}</b><div class="small hi">${esc(s.name_hi)}</div><div class="small faint">${esc(deptName(s.department))}</div></td>
@@ -962,9 +984,9 @@
     regTab(el) { VIEWS.registers.tab = el.dataset.t; VIEWS.registers.render($("#main")); },
     verify() {
       const r = VIEWS.r.r;
-      modal(`Verify ${r.ref}`, `<p>How was it confirmed?</p><label class="row"><input type="radio" name="m" value="call_back" checked> Called the caller back</label>
+      modal(`Mark ${r.ref} as checked`, `<p>How did you confirm this report is real?</p><label class="row"><input type="radio" name="m" value="call_back" checked> Called the caller back</label>
         <label class="row"><input type="radio" name="m" value="field"> Confirmed by the nearest field post</label>`,
-        { okText: "Mark verified", onOk: (bg) => send([ev("request.verified", { request_id: r.id, method: $("input[name=m]:checked", bg).value })], "Verified").then(() => VIEWS.r.render($("#main"), r.id)) });
+        { okText: "Mark as checked", onOk: (bg) => send([ev("request.verified", { request_id: r.id, method: $("input[name=m]:checked", bg).value })], "Verified").then(() => VIEWS.r.render($("#main"), r.id)) });
     },
     priority() {
       const r = VIEWS.r.r;
@@ -992,7 +1014,7 @@
         <label class="f">Who confirmed?</label><label class="row"><input type="radio" name="cb" value="beneficiary" checked> The beneficiary (call back)</label>
         <label class="row"><input type="radio" name="cb" value="field_officer"> The field officer on the spot</label>
         <label class="f" style="margin-top:10px">Name</label><input class="in" id="cbn" maxlength="80" placeholder="Name of the person confirming">`,
-        { okText: "Close with confirmation", onOk: (bg) => { const name = $("#cbn", bg).value.trim(); if (!name) { toast("Name the person who confirmed", true); return false; }
+        { okText: "Close: help received", onOk: (bg) => { const name = $("#cbn", bg).value.trim(); if (!name) { toast("Name the person who confirmed", true); return false; }
           return send([ev("request.resolved", { request_id: r.id, confirmed_by: $("input[name=cb]:checked", bg).value, name })], `${r.ref} closed`).then(() => VIEWS.r.render($("#main"), r.id)); } });
     },
     reopen() {
