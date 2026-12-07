@@ -1,6 +1,8 @@
 /* Caches the field app shell so it opens with no network. API calls always go to the network. */
-const VERSION = "aapda-field-v1";
-const SHELL = ["/field/", "/static/field/app.js", "/static/field/app.css", "/static/field/icon.svg", "/field/manifest.webmanifest"];
+const VERSION = "aapda-field-v2";
+const SHELL = ["/field/", "/static/field/app.js", "/static/field/app.css", "/static/field/icon.svg", "/field/manifest.webmanifest",
+  "/static/fonts/mukta.css", "/static/fonts/mukta-latin-400.woff2", "/static/fonts/mukta-latin-700.woff2",
+  "/static/fonts/mukta-devanagari-400.woff2", "/static/fonts/mukta-devanagari-700.woff2"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

@@ -116,9 +116,43 @@ def ser_resource(r):
 # ------------------------------------------------------------------ pages
 
 
+def _hero_map(w=560, h=520, pad=28):
+    """The district outline and its rivers as smooth SVG paths for the landing page."""
+    lons = [p[0] for p in BOUNDARY] + [p[0] for r in RIVERS for p in r["points"]]
+    lats = [p[1] for p in BOUNDARY] + [p[1] for r in RIVERS for p in r["points"]]
+    kx = 0.9  # longitude degrees are shorter than latitude degrees at 25.5 N
+    s = min((w - 2 * pad) / ((max(lons) - min(lons)) * kx), (h - 2 * pad) / (max(lats) - min(lats)))
+
+    def xy(pt):
+        return (pad + (pt[0] - min(lons)) * kx * s, pad + (max(lats) - pt[1]) * s)
+
+    def smooth(points, closed=False):
+        pts = [xy(p) for p in points]
+        if closed:
+            pts = pts[-1:] + pts + pts[:2]
+        else:
+            pts = pts[:1] + pts + pts[-1:]
+        d = f"M{pts[1][0]:.1f},{pts[1][1]:.1f}"
+        for i in range(1, len(pts) - 2):
+            p0, p1, p2, p3 = pts[i - 1], pts[i], pts[i + 1], pts[i + 2]
+            c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
+            c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
+            d += f" C{c1[0]:.1f},{c1[1]:.1f} {c2[0]:.1f},{c2[1]:.1f} {p2[0]:.1f},{p2[1]:.1f}"
+        return d + (" Z" if closed else "")
+
+    rivers = []
+    for r in RIVERS:
+        mid = xy(r["points"][len(r["points"]) // 2])
+        rivers.append({"name": r["name"], "name_hi": r["name_hi"], "d": smooth(r["points"]),
+                       "lx": round(mid[0] + 8), "ly": round(mid[1] - 8)})
+    gogri = xy((86.62, 25.40))
+    return {"w": w, "h": h, "boundary": smooth(BOUNDARY, closed=True), "rivers": rivers,
+            "mx": round(gogri[0]), "my": round(gogri[1])}
+
+
 @ensure_csrf_cookie
 def landing(request):
-    return render(request, "core/landing.html", {"profiles": profiles.all_profiles()})
+    return render(request, "core/landing.html", {"profiles": profiles.all_profiles(), "map": _hero_map()})
 
 
 @ensure_csrf_cookie
@@ -141,7 +175,7 @@ def field_sw(request):
 def field_manifest(request):
     return JsonResponse({
         "name": "Aapda Setu Field", "short_name": "Aapda Setu", "start_url": "/field/", "scope": "/field/",
-        "display": "standalone", "background_color": "#0b1220", "theme_color": "#0b1220",
+        "display": "standalone", "background_color": "#0C262E", "theme_color": "#0C262E",
         "icons": [{"src": "/static/field/icon.svg", "sizes": "any", "type": "image/svg+xml"}],
     })
 

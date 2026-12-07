@@ -185,8 +185,8 @@
     app.className = "";
     app.innerHTML = `<div class="shell">
       <header class="top">
-        <div class="brand"><div class="logo">🌊</div><div>Aapda Setu<small>Khagaria district control room · आपदा सेतु</small></div></div>
-        <span class="pill drill-ribbon" title="All data shown is made-up sample data">DEMO · SAMPLE DATA</span>
+        <a class="brand" href="/" title="About the system" style="text-decoration:none">Aapda Setu <span class="hi-mark" lang="hi">आपदा सेतु</span></a>
+        <span class="pill drill-ribbon" title="All data shown is made-up sample data">Demo data</span>
         <div class="grow"></div>
         <label class="row small" style="color:#94a3b8" title="Each disaster type has its own emergency list and time limits">Disaster type
           <select id="hazardSel" ${isCR() ? "" : "disabled"} aria-label="Active hazard profile">
@@ -221,9 +221,9 @@
       `<details class="more" ${open ? "open" : ""}><summary>More tools</summary>` +
       NAV_MORE.map((n) => n.length === 1 ? `<div class="sec">${n[0]}</div>` :
         `<a href="#/${n[0]}" class="${cur === n[0] ? "on" : ""}"><span class="ic">${n[1]}</span>${n[2]}</a>`).join("") +
-      `<div class="sec">Field</div><a href="/field/" target="_blank" rel="noopener"><span class="ic">📱</span>Open field app ↗</a>
-       <a href="/print/pending" target="_blank" rel="noopener"><span class="ic">🖨</span>Print pending list ↗</a></details>
-       <a href="#/" class="help-link" data-act="showGuide">❓ How this works</a>`;
+      `<div class="sec">Field</div><a href="/field/" target="_blank" rel="noopener"><span class="ic">📱</span>Open field app</a>
+       <a href="/print/pending" target="_blank" rel="noopener"><span class="ic">🖨</span>Print pending list</a></details>
+       <a href="#/" class="help-link" data-act="showGuide">How this works</a>`;
     const d = nav.querySelector("details.more");
     d.addEventListener("toggle", () => { if (!inMore) localStorage.setItem("navMore", d.open ? "1" : "0"); });
   }
@@ -279,7 +279,7 @@
     draw(main) {
       const st = S.state, k = st.kpis;
       main.innerHTML = `
-      <div class="page-head"><div><h1>Control room</h1><div class="sub">${esc(P(st.active_hazard).name)} · ${k.received_today} reports today · ${k.resolved_today} closed after help arrived</div></div>
+      <div class="page-head"><div><h1>Control room</h1><div class="sub">${esc(P(st.active_hazard).name)} season. ${k.received_today} reports today, ${k.resolved_today} closed after help arrived.</div></div>
         <div class="grow"></div><a class="btn primary lg" href="#/intake">📞 Log a call <span class="faint" style="color:#a5f3fc">F2</span></a></div>
       ${localStorage.getItem("guideHidden") ? "" : `<div class="card guide" id="guide">
         <div class="row between"><b>How this works: one emergency, four steps</b><button class="btn sm ghost" data-act="hideGuide" aria-label="Hide guide">Hide ✕</button></div>
@@ -299,13 +299,13 @@
       </div>
       <div class="grid g-main">
         <div class="stack">
-          <div class="card" id="attn"><h2>🚨 Needs attention now <span class="faint small">problems to fix, most urgent first. Click one to open it.</span></h2>
+          <div class="card" id="attn"><h2>Needs attention now <span class="faint small">problems to fix, most urgent first. Click one to open it.</span></h2>
             <div>${st.attention.length ? st.attention.map(attRow).join("") : `<div class="empty">Nothing overdue. Every open task is moving within its time limit.</div>`}</div></div>
           <div class="card"><h2>Open requests <span class="faint small">by priority, then age</span><span class="grow"></span><a class="small" href="#/requests" style="margin-left:auto">All requests →</a></h2>
             ${requestTable(st.requests)}</div>
         </div>
         <div class="stack">
-          <div class="card"><h2>🗺 District picture</h2>${mapSVG({ requests: st.requests, access: st.access })}</div>
+          <div class="card"><h2>District picture</h2>${mapSVG({ requests: st.requests, access: st.access })}</div>
           <div class="card"><h2>Recent activity</h2><div class="body tl">${st.recent.slice(0, 12).map(tlRow).join("")}</div></div>
         </div>
       </div>`;
@@ -317,7 +317,7 @@
   function attRow(a) {
     return `<div class="att ${a.priority} ${a.kind}" data-go="${a.request_id ? "#/r/" + a.request_id : "#/tasks"}">
       <div class="ic">${ATT_ICON[a.kind]}</div>
-      <div class="txt"><b>${esc(a.text)}</b>${a.action ? `<span class="todo">👉 ${esc(a.action)}</span>` : ""}<span class="small muted">${esc(a.where)}</span></div>
+      <div class="txt"><b>${esc(a.text)}</b>${a.action ? `<span class="todo">${esc(a.action)}</span>` : ""}<span class="small muted">${esc(a.where)}</span></div>
       <div class="stack" style="text-align:right">${pBadge(a.priority)}${a.minutes > 0 && a.kind !== "unverified" ? `<div class="over">${mins(a.minutes)} late</div>` : ""}</div></div>`;
   }
 
@@ -352,7 +352,7 @@
       const prof = P(S.boot.active_hazard);
       S.intake = { started: Date.now(), location: null, category: null, vuln: new Set(), triage: null, dups: [] };
       main.innerHTML = `
-      <div class="page-head"><div><h1>Log a call</h1><div class="sub">${esc(prof.name)} profile · pick-lists first, typing last. Target: under 60 seconds.</div></div>
+      <div class="page-head"><div><h1>Log a call</h1><div class="sub">Choose from the lists first and type last. Aim to finish in under a minute.</div></div>
         <div class="grow"></div><div class="card" style="padding:8px 14px"><div class="small muted">Call time</div><div class="timer" id="timer">0s</div></div></div>
       <div class="grid g-detail">
         <form class="card" id="intakeForm" autocomplete="off"><div class="body stack">
@@ -543,15 +543,15 @@
     const steps = [["📞", "Reported", true], ["🚤", "Team sent", sent], ["📍", "Help reached", reached], ["✅", "Closed", closed]];
     let next = "";
     if (!closed && isCR()) {
-      if (!sent) next = "Next: tick the suggested teams below and click <b>Assign selected tasks</b>.";
-      else if (!reached) next = "Teams are on it. Their updates appear here as they send them from the phone.";
-      else next = "Help has reached. Confirm with the person helped, then click <b>Close: help received</b>.";
+      if (!sent) next = "<b>Next:</b> tick the suggested teams below and click <b>Assign selected tasks</b>.";
+      else if (!reached) next = "<b>Waiting for teams.</b> Their updates appear here as they send them from the phone.";
+      else next = "<b>Next:</b> help has reached. Confirm with the person helped, then click <b>Close: help received</b>.";
       if (!checked) next += " If you can, call the caller back and click <b>Mark as checked</b>.";
     }
     return `<div class="card reqsteps"><ol>${steps.map(([ic, l, ok], i) => {
         const cur = !ok && (i === 0 || steps[i - 1][2]);
-        return `<li class="${ok ? "ok" : cur ? "cur" : ""}"><span class="dot">${ok ? "✓" : ic}</span>${l}</li>`; }).join("")}</ol>
-      ${next ? `<div class="next">👉 ${next}</div>` : ""}</div>`;
+        return `<li class="${ok ? "ok" : cur ? "cur" : ""}"><span class="dot">${ok ? "✓" : i + 1}</span>${l}</li>`; }).join("")}</ol>
+      ${next ? `<div class="next">${next}</div>` : ""}</div>`;
   }
 
   VIEWS.r = {
@@ -583,7 +583,7 @@
           ${r.verified ? "" : `<button class="btn" data-act="verify" title="Confirm the report is real">✓ Mark as checked</button>`}
           <button class="btn" data-act="priority" title="Change how urgent this is">Change priority</button>
           <button class="btn" data-act="merge" title="Join it with another report about the same emergency">Same as another report</button>
-          <button class="btn ${tasks.length && tasks.every((t) => ["reached", "done"].includes(t.status)) ? "primary" : ""}" data-act="resolve" title="Close only when the person helped confirms">✅ Close: help received</button></div>` : ""}
+          <button class="btn ${tasks.length && tasks.every((t) => ["reached", "done"].includes(t.status)) ? "primary" : ""}" data-act="resolve" title="Close only when the person helped confirms">Close: help received</button></div>` : ""}
         ${r.status === "resolved" && isCR() ? `<button class="btn" data-act="reopen">Reopen</button>` : ""}
       </div>
       ${progress(r, tasks)}
@@ -1138,14 +1138,14 @@
     let posts = [];
     try { posts = (await api("/api/login-options")).posts; } catch (e) { /* offline */ }
     app.innerHTML = `<div class="login"><form class="card" id="loginForm">
-      <div class="brand" style="margin-bottom:14px"><div class="logo">🌊</div><div><h1>Aapda Setu</h1><div class="muted small">Khagaria district control room · आपदा सेतु</div></div></div>
+      <div class="login-head"><h1>Aapda Setu <span lang="hi">आपदा सेतु</span></h1><p>Khagaria district control room. Choose your post and enter its PIN.</p></div>
       <label class="f" for="lp">Post</label><select class="in" id="lp">${posts.map((p) => `<option value="${p.code}" ${p.code === "CR-OP1" ? "selected" : ""}>${esc(p.code)} · ${esc(p.name)}</option>`).join("")}</select>
       <label class="f" for="lpin" style="margin-top:12px">PIN</label><input class="in" id="lpin" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password" required>
       ${err ? `<div class="callout bad small" style="margin-top:10px">${esc(err)}</div>` : ""}
       <button class="btn primary lg" style="width:100%;justify-content:center;margin-top:16px" type="submit">Log in</button>
       <div class="demo-hint" style="margin-top:16px"><b>Demo:</b> every post uses PIN <span class="mono">123</span>. Pick <span class="mono">CR-OP1</span> for the control room.
         Accounts belong to posts, not people, so transfers need no new accounts.</div>
-      <div class="small muted" style="margin-top:12px"><a href="/">← About the system</a> · <a href="/field/">Field app</a></div></form></div>`;
+      <div class="small muted" style="margin-top:12px"><a href="/">About the system</a><span style="display:inline-block;width:16px"></span><a href="/field/">Field app</a></div></form></div>`;
     $("#lpin").focus();
     $("#loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
