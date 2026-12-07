@@ -1,0 +1,19 @@
+{
+  "code": "fire", "name": "Fire", "name_hi": "अग्निकांड", "status": "draft",
+  "season": "Late March to early June", "season_hi": "मार्च के अंत से जून के आरंभ तक",
+  "uses_access_status": false,
+  "sla_minutes": {
+    "life_threatening": {"accept": 5, "move": 20, "assign": 3},
+    "urgent": {"accept": 30, "move": 120, "assign": 15},
+    "routine": {"accept": 240, "move": 1440, "assign": 120}
+  },
+  "categories": [
+    {"code": "house_fire", "sms": "Z", "name": "House / village fire", "name_hi": "घर / गाँव में आग", "phase": "response", "base": "life_threatening", "tasks": ["fire_tender", "medical_support"]},
+    {"code": "fire_relief", "sms": "Q", "name": "Affected families need relief", "name_hi": "प्रभावित परिवारों को राहत", "phase": "relief", "base": "urgent", "tasks": ["family_record", "relief_distribution"]}
+  ],
+  "resource_kinds": ["fire_tender", "polythene", "medical_team", "vehicle"],
+  "shelter_kinds": ["relief_camp"],
+  "checklist": [
+    {"code": "FI-TEND", "text": "Fire tenders serviced and stationed by block", "text_hi": "दमकल की सर्विसिंग व प्रखंडवार तैनाती", "owner": "fire", "due_days": 10}
+  ]
+}

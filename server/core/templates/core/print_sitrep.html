@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Daily situation report · Khagaria · {{ s.date }}</title>
+<style>
+  body { font-family: "Segoe UI", "Noto Sans Devanagari", system-ui, sans-serif; margin: 24px; color: #000; font-size: 12.5px; }
+  h1 { font-size: 19px; margin: 0; } h2 { font-size: 14px; margin: 18px 0 6px; border-bottom: 1px solid #999; padding-bottom: 3px; }
+  table { width: 100%; border-collapse: collapse; } th, td { border: 1px solid #777; padding: 4px 6px; text-align: left; } th { background: #eee; }
+  .kv td:first-child { width: 55%; } @media print { button { display: none; } }
+</style></head><body>
+<button onclick="window.print()" style="float:right;padding:8px 14px">Print / save PDF</button>
+<h1>District Khagaria · Daily situation report</h1>
+<div>Date {{ s.date }} · generated {{ now|date:"d M Y, H:i" }} from operational data · active profile: {{ s.active_hazard }}</div>
+<h2>Requests</h2>
+<table class="kv"><tbody>
+<tr><td>Requests received today</td><td>{{ s.requests.received }}</td></tr>
+<tr><td>Closed today with confirmed resolution</td><td>{{ s.requests.resolved }} ({{ s.requests.confirmed_by_beneficiary }} confirmed by beneficiary)</td></tr>
+<tr><td>People assisted (closed requests)</td><td>{{ s.requests.people_assisted }}</td></tr>
+<tr><td>Open: life-threatening / urgent / routine</td><td>{{ s.requests.open_by_priority.life_threatening }} / {{ s.requests.open_by_priority.urgent }} / {{ s.requests.open_by_priority.routine }}</td></tr>
+<tr><td>Tasks overdue at time of report</td><td>{{ s.tasks_overdue }}</td></tr>
+</tbody></table>
+<h2>Relief</h2>
+<table class="kv"><tbody>
+<tr><td>Boats total / deployed now (government / private / verified)</td><td>{{ s.boats.total }} / {{ s.boats.deployed }} ({{ s.boats.government }} / {{ s.boats.private }} / {{ s.boats.verified }})</td></tr>
+<tr><td>Relief camps active / persons in camps / capacity</td><td>{{ s.camps.active }} / {{ s.camps.occupancy }} / {{ s.camps.capacity }}</td></tr>
+<tr><td>Community kitchens running / meals served today</td><td>{{ s.kitchens.running }} / {{ s.kitchens.meals }}</td></tr>
+<tr><td>Cold wave: bonfires lit / planned · night shelters open / occupancy</td><td>{{ s.cold_wave.bonfires_lit }} / {{ s.cold_wave.bonfires_planned }} · {{ s.cold_wave.night_shelters_open }} / {{ s.cold_wave.night_shelter_occupancy }}</td></tr>
+</tbody></table>
+<h2>By block</h2>
+<table><thead><tr><th>Block</th><th>Received</th><th>Closed</th><th>Open</th><th>Villages cut off</th><th>Boat only</th><th>Camps</th><th>In camps</th><th>Meals</th><th>Boats out</th></tr></thead><tbody>
+{% for b in s.blocks %}<tr><td>{{ b.name }} ({{ b.name_hi }})</td><td>{{ b.received }}</td><td>{{ b.resolved }}</td><td>{{ b.open }}</td><td>{{ b.cut_off }}</td><td>{{ b.boat_only }}</td><td>{{ b.camps }}</td><td>{{ b.occupancy }}</td><td>{{ b.meals }}</td><td>{{ b.boats_out }}</td></tr>{% endfor %}
+</tbody></table>
+<h2>Access</h2>
+<p><b>Cut off:</b> {% for v in s.access.cut_off %}{{ v.label }}{% if not forloop.last %}; {% endif %}{% empty %}none{% endfor %}</p>
+<p><b>Boat only:</b> {% for v in s.access.boat_only %}{{ v.label }}{% if not forloop.last %}; {% endif %}{% empty %}none{% endfor %}</p>
+<h2>Restoration</h2>
+<p>{% for k, v in s.damage.items %}{{ k }}: {{ v.reported }} reported, {{ v.closed }} closed{% if not forloop.last %} · {% endif %}{% empty %}No damage reports.{% endfor %}</p>
+<p style="margin-top:28px">Signature, Officer in-charge, District Emergency Operations Centre: ______________________</p>
+</body></html>

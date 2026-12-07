@@ -1,0 +1,65 @@
+{
+  "vulnerability": {
+    "pregnant": {"name": "Pregnant woman", "name_hi": "गर्भवती महिला", "sms": "P"},
+    "infant":   {"name": "Infant / child under 2", "name_hi": "शिशु (2 वर्ष से कम)", "sms": "I"},
+    "elderly":  {"name": "Elderly", "name_hi": "बुज़ुर्ग", "sms": "E"},
+    "disabled": {"name": "Person with disability", "name_hi": "दिव्यांग", "sms": "D"},
+    "sick":     {"name": "Sick / injured", "name_hi": "बीमार / घायल", "sms": "K"}
+  },
+  "priorities": {
+    "life_threatening": {"name": "Life-threatening", "name_hi": "जान का ख़तरा"},
+    "urgent":           {"name": "Urgent", "name_hi": "अति आवश्यक"},
+    "routine":          {"name": "Routine", "name_hi": "सामान्य"}
+  },
+  "departments": {
+    "control":   {"name": "District control room", "name_hi": "ज़िला नियंत्रण कक्ष"},
+    "circle":    {"name": "Circle office (Revenue)", "name_hi": "अंचल कार्यालय"},
+    "health":    {"name": "Health", "name_hi": "स्वास्थ्य"},
+    "police":    {"name": "Police", "name_hi": "पुलिस"},
+    "sdrf":      {"name": "SDRF / NDRF", "name_hi": "एसडीआरएफ / एनडीआरएफ"},
+    "phed":      {"name": "PHED (water)", "name_hi": "पीएचईडी (पेयजल)"},
+    "rwd":       {"name": "Rural Works (roads)", "name_hi": "ग्रामीण कार्य (सड़क)"},
+    "building":  {"name": "Building Construction", "name_hi": "भवन निर्माण"},
+    "wrd":       {"name": "Water Resources (embankments)", "name_hi": "जल संसाधन (तटबंध)"},
+    "animal":    {"name": "Animal Husbandry", "name_hi": "पशुपालन"},
+    "icds":      {"name": "ICDS / Social Welfare", "name_hi": "आईसीडीएस / समाज कल्याण"},
+    "fire":      {"name": "Fire services", "name_hi": "अग्निशमन"}
+  },
+  "task_kinds": {
+    "boat_rescue":        {"name": "Boat rescue", "name_hi": "नाव से बचाव", "dept": "circle", "resource": "boat"},
+    "medical_support":    {"name": "Medical support", "name_hi": "चिकित्सा सहायता", "dept": "health", "resource": "medical_team"},
+    "health_facility":    {"name": "Arrange accessible health facility", "name_hi": "सुलभ स्वास्थ्य केंद्र की व्यवस्था", "dept": "health"},
+    "verify":             {"name": "Verify on the ground", "name_hi": "मौके पर सत्यापन", "dept": "circle"},
+    "sdrf_search":        {"name": "Search and rescue", "name_hi": "खोज एवं बचाव", "dept": "sdrf", "resource": "sdrf_team"},
+    "relief_distribution":{"name": "Dry ration / relief distribution", "name_hi": "सूखा राशन / राहत वितरण", "dept": "circle", "resource": "vehicle"},
+    "drinking_water":     {"name": "Drinking water supply", "name_hi": "पेयजल आपूर्ति", "dept": "phed", "resource": "water_tanker"},
+    "shelter_allocation": {"name": "Shelter allocation", "name_hi": "शिविर / आश्रय में स्थान", "dept": "circle"},
+    "animal_rescue":      {"name": "Livestock rescue / fodder", "name_hi": "पशु बचाव / चारा", "dept": "animal"},
+    "embankment_watch":   {"name": "Embankment repair / watch", "name_hi": "तटबंध मरम्मत / निगरानी", "dept": "wrd"},
+    "evacuation_alert":   {"name": "Evacuation alert", "name_hi": "निकासी की चेतावनी", "dept": "police"},
+    "road_repair":        {"name": "Road restoration", "name_hi": "सड़क मरम्मत", "dept": "rwd"},
+    "handpump_repair":    {"name": "Handpump repair / disinfection", "name_hi": "चापाकल मरम्मत / कीटाणुशोधन", "dept": "phed"},
+    "building_inspection":{"name": "Building safety inspection", "name_hi": "भवन सुरक्षा निरीक्षण", "dept": "building"},
+    "health_camp":        {"name": "Health camp", "name_hi": "स्वास्थ्य शिविर", "dept": "health", "resource": "medical_team"},
+    "bonfire":            {"name": "Light bonfire", "name_hi": "अलाव जलाना", "dept": "circle", "resource": "bonfire_point"},
+    "blanket_distribution":{"name": "Blanket distribution", "name_hi": "कंबल वितरण", "dept": "circle"},
+    "night_shelter_check":{"name": "Night shelter check", "name_hi": "रैन बसेरा जाँच", "dept": "circle"},
+    "fire_tender":        {"name": "Fire tender", "name_hi": "दमकल", "dept": "fire", "resource": "fire_tender"},
+    "family_record":      {"name": "Record affected family", "name_hi": "प्रभावित परिवार का विवरण", "dept": "circle"},
+    "ex_gratia_case":     {"name": "Ex gratia case", "name_hi": "अनुग्रह अनुदान प्रकरण", "dept": "circle"},
+    "water_point":        {"name": "Drinking-water point", "name_hi": "प्याऊ / पेयजल केंद्र", "dept": "phed"}
+  },
+  "resource_kinds": {
+    "country_boat":   {"name": "Country boat", "name_hi": "देशी नाव", "group": "boat"},
+    "motor_boat":     {"name": "Motor boat", "name_hi": "मोटर बोट", "group": "boat"},
+    "life_jacket":    {"name": "Life jackets", "name_hi": "लाइफ़ जैकेट", "group": "life_jacket", "stock": true},
+    "polythene":      {"name": "Polythene sheets / tents", "name_hi": "पॉलीथीन / टेंट", "group": "polythene", "stock": true},
+    "medical_team":   {"name": "Medical team", "name_hi": "चिकित्सा दल", "group": "medical_team"},
+    "sdrf_team":      {"name": "SDRF team", "name_hi": "एसडीआरएफ दल", "group": "sdrf_team"},
+    "vehicle":        {"name": "Vehicle", "name_hi": "वाहन", "group": "vehicle"},
+    "water_tanker":   {"name": "Water tanker", "name_hi": "पानी टैंकर", "group": "water_tanker"},
+    "bonfire_point":  {"name": "Bonfire point", "name_hi": "अलाव स्थल", "group": "bonfire_point"},
+    "blanket_stock":  {"name": "Blankets", "name_hi": "कंबल", "group": "blanket", "stock": true},
+    "fire_tender":    {"name": "Fire tender", "name_hi": "दमकल", "group": "fire_tender"}
+  }
+}

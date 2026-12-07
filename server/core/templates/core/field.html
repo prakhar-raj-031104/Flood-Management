@@ -1,0 +1,29 @@
+{% load static %}<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>Aapda Setu · Field</title>
+<link rel="manifest" href="/field/manifest.webmanifest">
+<link rel="icon" href="{% static 'field/icon.svg' %}">
+<link rel="stylesheet" href="{% static 'field/app.css' %}">
+</head>
+<body>
+<div class="stage">
+  <aside class="explain">
+    <h2>Field app prototype</h2>
+    <p>This is what a circle field team sees on a low-cost Android phone. It is shown in a phone frame on wide screens.</p>
+    <ol>
+      <li>Log in once while online, e.g. <b>FT-GOGRI-1</b>, PIN <b>4444</b>. After that, the PIN unlocks the app with no network.</li>
+      <li>Tap <b>Signal</b> at the top and choose <b>No signal</b>. Report a stranded pregnant woman. It is saved on the phone.</li>
+      <li>Switch back to <b>Normal</b>. The outbox syncs and the request appears on the <a href="/console/" target="_blank">control room console</a>.</li>
+      <li>Try <b>Weak signal</b>: some sends fail or lose their reply, and nothing is duplicated, because every update carries an id made on the phone.</li>
+    </ol>
+    <p class="note">Production field client: native Kotlin app with a local database, as in the proposal. This web build follows the same sync protocol so the whole flow can be shown in a browser.</p>
+  </aside>
+  <div class="phone"><div id="app" data-sms="{{ sms_number }}"></div></div>
+</div>
+<script src="{% static 'field/app.js' %}" defer></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "code": "lightning", "name": "Lightning", "name_hi": "वज्रपात", "status": "draft",
+  "season": "Mainly monsoon", "season_hi": "मुख्यतः मानसून",
+  "uses_access_status": false,
+  "sla_minutes": {
+    "life_threatening": {"accept": 10, "move": 30, "assign": 5},
+    "urgent": {"accept": 60, "move": 240, "assign": 30},
+    "routine": {"accept": 1440, "move": 4320, "assign": 240}
+  },
+  "categories": [
+    {"code": "lightning_injury", "sms": "J", "name": "Lightning injury", "name_hi": "वज्रपात से घायल", "phase": "response", "base": "life_threatening", "tasks": ["medical_support"]},
+    {"code": "lightning_death", "sms": "V", "name": "Lightning death: victim record and ex gratia", "name_hi": "वज्रपात से मृत्यु: पीड़ित विवरण व अनुग्रह अनुदान", "phase": "relief", "base": "urgent", "tasks": ["family_record", "ex_gratia_case"]}
+  ],
+  "resource_kinds": ["medical_team", "vehicle"],
+  "shelter_kinds": ["health_facility"],
+  "checklist": [
+    {"code": "LI-AWARE", "text": "Lightning safety messages sent to panchayats", "text_hi": "पंचायतों को वज्रपात सुरक्षा संदेश भेजे गए", "owner": "control", "due_days": 7}
+  ]
+}

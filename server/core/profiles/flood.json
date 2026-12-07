@@ -1,0 +1,39 @@
+{
+  "code": "flood", "name": "Flood", "name_hi": "बाढ़", "status": "full",
+  "season": "Monsoon, up to October", "season_hi": "मानसून, अक्टूबर तक",
+  "uses_access_status": true,
+  "sla_minutes": {
+    "life_threatening": {"accept": 10, "move": 30, "assign": 5},
+    "urgent": {"accept": 30, "move": 90, "assign": 15},
+    "routine": {"accept": 120, "move": 480, "assign": 60}
+  },
+  "categories": [
+    {"code": "stranded", "sms": "S", "name": "People stranded by water", "name_hi": "पानी में लोग फंसे", "phase": "response", "base": "urgent",
+     "bump_on": ["pregnant", "infant", "elderly", "disabled", "sick"], "tasks": ["boat_rescue"],
+     "vuln_tasks": {"pregnant": ["medical_support", "health_facility"], "sick": ["medical_support"], "disabled": ["medical_support"]}},
+    {"code": "drowning", "sms": "W", "name": "Person swept away / drowning", "name_hi": "व्यक्ति बहा / डूब रहा", "phase": "response", "base": "life_threatening", "tasks": ["sdrf_search", "medical_support"]},
+    {"code": "medical", "sms": "M", "name": "Medical emergency", "name_hi": "चिकित्सा आपातकाल", "phase": "response", "base": "life_threatening", "tasks": ["medical_support"], "boat_if_cut_off": true,
+     "vuln_tasks": {"pregnant": ["health_facility"]}},
+    {"code": "house_collapse", "sms": "H", "name": "House collapsed / people trapped", "name_hi": "मकान गिरा / लोग दबे", "phase": "response", "base": "life_threatening", "tasks": ["sdrf_search", "medical_support"]},
+    {"code": "embankment", "sms": "B", "name": "Embankment breach / seepage", "name_hi": "तटबंध टूटा / रिसाव", "phase": "response", "base": "life_threatening", "tasks": ["embankment_watch", "evacuation_alert"]},
+    {"code": "food_water", "sms": "F", "name": "Food or drinking water needed", "name_hi": "भोजन या पेयजल चाहिए", "phase": "relief", "base": "routine",
+     "bump_on": ["infant", "elderly", "sick"], "tasks": ["relief_distribution", "drinking_water"]},
+    {"code": "shelter", "sms": "C", "name": "Shelter / camp needed", "name_hi": "शिविर / आश्रय चाहिए", "phase": "relief", "base": "urgent", "bump_on": ["pregnant", "infant"], "tasks": ["shelter_allocation"], "boat_if_cut_off": true},
+    {"code": "livestock", "sms": "L", "name": "Livestock stranded / fodder", "name_hi": "पशु फंसे / चारा", "phase": "relief", "base": "routine", "tasks": ["animal_rescue"]},
+    {"code": "disease", "sms": "X", "name": "Disease outbreak (diarrhoea, fever)", "name_hi": "बीमारी का प्रकोप (दस्त, बुखार)", "phase": "relief", "base": "urgent", "tasks": ["health_camp", "handpump_repair"]},
+    {"code": "damage_road", "sms": "R", "name": "Road / culvert damaged", "name_hi": "सड़क / पुलिया क्षतिग्रस्त", "phase": "restoration", "base": "routine", "tasks": ["road_repair"]},
+    {"code": "damage_handpump", "sms": "P", "name": "Handpump damaged / contaminated", "name_hi": "चापाकल ख़राब / दूषित", "phase": "restoration", "base": "routine", "tasks": ["handpump_repair"]},
+    {"code": "damage_building", "sms": "G", "name": "Public building damaged", "name_hi": "सरकारी भवन क्षतिग्रस्त", "phase": "restoration", "base": "routine", "tasks": ["building_inspection"]}
+  ],
+  "resource_kinds": ["country_boat", "motor_boat", "life_jacket", "polythene", "medical_team", "sdrf_team", "vehicle", "water_tanker"],
+  "shelter_kinds": ["relief_camp", "health_facility"],
+  "checklist": [
+    {"code": "FL-BOAT", "text": "Government and private boats verified, drivers' phone numbers confirmed", "text_hi": "सरकारी व निजी नावों का सत्यापन, नाविकों के फ़ोन नंबर की पुष्टि", "owner": "circle", "due_days": 10},
+    {"code": "FL-SHEL", "text": "Flood shelters (schools) identified with capacity, toilets and drinking water", "text_hi": "बाढ़ आश्रय (विद्यालय) क्षमता, शौचालय व पेयजल सहित चिह्नित", "owner": "circle", "due_days": 14},
+    {"code": "FL-STOCK", "text": "Relief stock counted: polythene, dry ration, life jackets", "text_hi": "राहत भंडार की गिनती: पॉलीथीन, सूखा राशन, लाइफ़ जैकेट", "owner": "circle", "due_days": 14},
+    {"code": "FL-VULN", "text": "Vulnerable-person list refreshed (pregnant women due in next 3 months, elderly, disabled)", "text_hi": "संवेदनशील व्यक्तियों की सूची अद्यतन (अगले 3 माह में प्रसव, बुज़ुर्ग, दिव्यांग)", "owner": "health", "due_days": 21},
+    {"code": "FL-MED", "text": "Medicine stock and boat ambulance arrangement at PHC", "text_hi": "पीएचसी पर दवा भंडार व नाव एम्बुलेंस की व्यवस्था", "owner": "health", "due_days": 21},
+    {"code": "FL-EMB", "text": "Embankment vulnerable points listed and night patrol roster made", "text_hi": "तटबंध के संवेदनशील बिंदु सूचीबद्ध, रात्रि गश्त रोस्टर तैयार", "owner": "wrd", "due_days": 7},
+    {"code": "FL-DRILL", "text": "Control room drill held with all circles", "text_hi": "सभी अंचलों के साथ नियंत्रण कक्ष अभ्यास", "owner": "control", "due_days": 30}
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "code": "cold_wave", "name": "Cold wave", "name_hi": "शीतलहर", "status": "pilot",
+  "season": "December and January", "season_hi": "दिसंबर और जनवरी",
+  "uses_access_status": false,
+  "sla_minutes": {
+    "life_threatening": {"accept": 15, "move": 45, "assign": 5},
+    "urgent": {"accept": 60, "move": 180, "assign": 20},
+    "routine": {"accept": 240, "move": 720, "assign": 120}
+  },
+  "categories": [
+    {"code": "hypothermia", "sms": "Y", "name": "Person in cold distress / hypothermia", "name_hi": "ठंड से बीमार / हाइपोथर्मिया", "phase": "response", "base": "life_threatening", "tasks": ["medical_support", "shelter_allocation"]},
+    {"code": "homeless", "sms": "N", "name": "Homeless person needs night shelter", "name_hi": "बेघर व्यक्ति को रैन बसेरा चाहिए", "phase": "response", "base": "urgent", "bump_on": ["elderly", "infant", "sick", "disabled"], "tasks": ["shelter_allocation", "blanket_distribution"]},
+    {"code": "bonfire_request", "sms": "A", "name": "Bonfire needed at public place", "name_hi": "सार्वजनिक स्थान पर अलाव चाहिए", "phase": "relief", "base": "routine", "tasks": ["bonfire"]},
+    {"code": "blanket", "sms": "K", "name": "Blankets needed", "name_hi": "कंबल चाहिए", "phase": "relief", "base": "routine", "bump_on": ["elderly", "infant"], "tasks": ["blanket_distribution"]}
+  ],
+  "resource_kinds": ["bonfire_point", "blanket_stock", "medical_team", "vehicle"],
+  "shelter_kinds": ["night_shelter", "health_facility"],
+  "daily_tasks": [
+    {"kind": "bonfire", "for_each_resource": "bonfire_point", "note": "Light bonfire 6 pm to 10 pm", "priority": "routine"},
+    {"kind": "night_shelter_check", "for_each_shelter": "night_shelter", "note": "Check blankets, lights, occupancy", "priority": "routine"}
+  ],
+  "checklist": [
+    {"code": "CW-BONF", "text": "Bonfire points identified at bus stands, stations, markets and hospitals", "text_hi": "बस स्टैंड, स्टेशन, बाज़ार व अस्पतालों में अलाव स्थल चिह्नित", "owner": "circle", "due_days": 3},
+    {"code": "CW-WOOD", "text": "Firewood procurement and daily allotment fixed", "text_hi": "जलावन की ख़रीद व दैनिक आवंटन तय", "owner": "circle", "due_days": 5},
+    {"code": "CW-NIGHT", "text": "Night shelters open with blankets, lights and toilets", "text_hi": "रैन बसेरे कंबल, रोशनी व शौचालय सहित चालू", "owner": "circle", "due_days": 5},
+    {"code": "CW-BLNK", "text": "Blanket list of destitute and elderly households verified", "text_hi": "निराश्रित व बुज़ुर्ग परिवारों की कंबल सूची सत्यापित", "owner": "circle", "due_days": 7},
+    {"code": "CW-HOSP", "text": "Hospitals ready for hypothermia cases (warmers, blankets)", "text_hi": "अस्पताल हाइपोथर्मिया के लिए तैयार (हीटर, कंबल)", "owner": "health", "due_days": 4}
+  ]
+}

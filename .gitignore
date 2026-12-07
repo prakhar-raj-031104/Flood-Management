@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+server/db.sqlite3
+server/db.sqlite3-*
+server/staticfiles/
+server/media/
+.env
+*.log
+.DS_Store
+node_modules/

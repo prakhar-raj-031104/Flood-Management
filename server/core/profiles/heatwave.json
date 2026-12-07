@@ -1,0 +1,20 @@
+{
+  "code": "heatwave", "name": "Heatwave", "name_hi": "लू / गर्म हवा", "status": "draft",
+  "season": "Summer", "season_hi": "ग्रीष्म",
+  "uses_access_status": false,
+  "sla_minutes": {
+    "life_threatening": {"accept": 10, "move": 30, "assign": 5},
+    "urgent": {"accept": 60, "move": 240, "assign": 30},
+    "routine": {"accept": 240, "move": 1440, "assign": 120}
+  },
+  "categories": [
+    {"code": "heatstroke", "sms": "T", "name": "Heatstroke", "name_hi": "लू लगना", "phase": "response", "base": "life_threatening", "tasks": ["medical_support"]},
+    {"code": "water_point", "sms": "U", "name": "Drinking-water point needed", "name_hi": "पेयजल केंद्र चाहिए", "phase": "relief", "base": "routine", "bump_on": ["elderly", "infant"], "tasks": ["water_point"]}
+  ],
+  "resource_kinds": ["water_tanker", "medical_team", "vehicle"],
+  "shelter_kinds": ["health_facility"],
+  "checklist": [
+    {"code": "HW-HOSP", "text": "Health facilities ready: ORS, cold rooms, heatstroke beds", "text_hi": "स्वास्थ्य केंद्र तैयार: ओआरएस, ठंडे कमरे, लू के बेड", "owner": "health", "due_days": 10},
+    {"code": "HW-WATER", "text": "Drinking-water points mapped at markets and bus stands", "text_hi": "बाज़ार व बस स्टैंड पर पेयजल केंद्र चिह्नित", "owner": "phed", "due_days": 10}
+  ]
+}

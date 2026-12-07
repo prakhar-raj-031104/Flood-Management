@@ -1,0 +1,104 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aapda Setu · Flood and disaster coordination for Khagaria</title>
+<link rel="icon" href="{% static 'field/icon.svg' %}">
+<style>
+  :root { --ink:#0f172a; --ink2:#475569; --line:#e2e8f0; --accent:#0e7490; font-family:"Inter","Segoe UI",system-ui,sans-serif; }
+  * { box-sizing:border-box; } body { margin:0; color:var(--ink); background:#f8fafc; line-height:1.55; }
+  header { background:radial-gradient(circle at 20% 10%, #155e75, #0b1220 65%); color:#e2e8f0; padding:56px 24px 64px; }
+  .wrap { max-width:1080px; margin:0 auto; }
+  h1 { font-size:40px; margin:0 0 8px; color:#fff; letter-spacing:-.5px; }
+  .tag { display:inline-block; background:#fbbf24; color:#422006; font-weight:700; font-size:12px; padding:3px 10px; border-radius:999px; margin-bottom:16px; }
+  .lead { font-size:18px; max-width:720px; color:#cbd5e1; }
+  .cta { display:flex; gap:12px; margin-top:26px; flex-wrap:wrap; }
+  .cta a { padding:13px 20px; border-radius:10px; font-weight:700; text-decoration:none; }
+  .cta .p { background:#22d3ee; color:#062a33; } .cta .s { background:#1e293b; color:#e2e8f0; border:1px solid #334155; }
+  section { padding:44px 24px; } h2 { font-size:24px; margin:0 0 18px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px; }
+  .card h3 { margin:0 0 6px; font-size:16px; } .card p { margin:0; color:var(--ink2); font-size:14px; }
+  ol.flow { counter-reset:s; list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+  ol.flow li { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 14px 14px 52px; position:relative; font-size:14px; color:var(--ink2); }
+  ol.flow li b { color:var(--ink); display:block; }
+  ol.flow li::before { counter-increment:s; content:counter(s); position:absolute; left:14px; top:14px; width:26px; height:26px; border-radius:50%; background:var(--accent); color:#fff; display:grid; place-items:center; font-weight:700; font-size:13px; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:14px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); } th { background:#f1f5f9; font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink2); }
+  .b { display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; }
+  .full { background:#dcfce7; color:#166534; } .pilot { background:#fef9c3; color:#854d0e; } .draft { background:#f1f5f9; color:#475569; }
+  .demo { background:#ecfeff; border:1px solid #a5f3fc; border-radius:12px; padding:18px 20px; }
+  .demo code { background:#fff; border:1px solid #cffafe; padding:1px 6px; border-radius:4px; }
+  footer { padding:28px 24px; color:var(--ink2); font-size:13px; border-top:1px solid var(--line); }
+  .arch { display:grid; gap:10px; } .arch .row { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .arch .box { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px; text-align:center; font-size:13px; color:var(--ink2); }
+  .arch .box b { display:block; color:var(--ink); } .arch .core { border:2px solid #0891b2; background:#ecfeff; }
+  @media (max-width:700px) { .arch .row { grid-template-columns:1fr; } h1 { font-size:30px; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="tag">WORKING PROTOTYPE · SAMPLE AND DRILL DATA</span>
+  <h1>Aapda Setu <span style="font-weight:500;color:#a5f3fc">आपदा सेतु</span></h1>
+  <p class="lead">An offline-first system that follows every flood request in Khagaria from report to resolution, with a responsible post named at every step. Built for Problem Statement 4 of the District Magistrate, Khagaria (Letter No. 305, 7 November 2026).</p>
+  <div class="cta"><a class="p" href="/console/">Open control room console →</a><a class="s" href="/field/">Open field app (Hindi / English)</a></div>
+</div></header>
+
+<section><div class="wrap">
+  <h2>Show the statement's own example in two minutes</h2>
+  <div class="demo">
+    <ol style="margin:0;padding-left:20px">
+      <li>Open the <a href="/field/">field app</a>, log in as <code>FT-GOGRI-1</code> with PIN <code>4444</code>.</li>
+      <li>Set the signal to <b>No signal</b>. Report: people stranded → Gogri › Jamalpur › Mahesh Khunt → 1 person, pregnant woman → save. It is kept on the phone.</li>
+      <li>Set the signal back to <b>Normal</b>. Open the <a href="/console/">console</a> as <code>CR-OP1</code> / <code>1234</code>: the request is there, life-threatening by rule.</li>
+      <li>Open it. It is split into a boat task and a medical task, with the nearest free boat and medical team suggested. Assign both.</li>
+      <li>On the phone, tap the boat task: accepted, on the way, reached, done. Log in a second phone (another browser) as <code>PHC-GOGRI</code> / <code>5555</code> for the medical task. The request closes when help is confirmed.</li>
+    </ol>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>How a request moves</h2>
+  <ol class="flow">
+    <li><b>Intake</b>An operator logs a call in under 60 seconds, or a field officer files a report offline, or a coded SMS arrives.</li>
+    <li><b>Verification</b>The nearest field post confirms it, or the control room calls back.</li>
+    <li><b>Triage</b>A rule sets the priority from the category and the person's vulnerability. The operator can override it, with a reason.</li>
+    <li><b>Tasking</b>The request is split into tasks, each owned by one post in one department.</li>
+    <li><b>Dispatch</b>A named boat, team or vehicle is attached, nearest free one first, and released when the task closes.</li>
+    <li><b>Updates</b>Accepted, on the way, reached, done: three taps on the phone, offline.</li>
+    <li><b>Resolution</b>The request closes only when the beneficiary or the field officer confirms help arrived. The record shows who.</li>
+    <li><b>Escalation</b>A task not accepted or not moving within its time limit rises to the head of the console.</li>
+  </ol>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>Architecture</h2>
+  <div class="arch">
+    <div class="row"><div class="box"><b>Control room call log</b>operators log helpline calls</div><div class="box"><b>Field phone app</b>works offline, syncs later, or coded SMS</div><div class="box"><b>Department desks</b>health, police, PHED and others</div></div>
+    <div class="box"><b>Sync and intake interface</b>batches of events, each with an id made on the client, so a resend is always safe</div>
+    <div class="box core"><b>Append-only event log</b>every update is appended, never overwritten; every screen is computed from the log and can be rebuilt from it</div>
+    <div class="row"><div class="box"><b>Console</b>pending, overdue, unassigned</div><div class="box"><b>Daily situation report</b>figures from live operations</div><div class="box"><b>Paper fallback</b>printed pending list at fixed intervals</div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>Hazard profiles: a new disaster is configuration, not code</h2>
+  <table><thead><tr><th>Hazard</th><th>Season in Bihar</th><th>Categories</th><th>Status</th></tr></thead><tbody>
+  {% for p in profiles %}<tr><td><b>{{ p.name }}</b> · {{ p.name_hi }}</td><td>{{ p.season }}</td><td>{% for c in p.categories %}{{ c.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</td><td><span class="b {{ p.status }}">{{ p.status }}</span></td></tr>{% endfor %}
+  </tbody></table>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>Built for Khagaria's ground conditions</h2>
+  <div class="grid">
+    <div class="card"><h3>No signal is normal</h3><p>Every phone screen reads from local storage. Updates queue and sync in small gzip batches; the most urgent go by coded SMS.</p></div>
+    <div class="card"><h3>Clashes are shown, never lost</h3><p>Two officers updating one task offline both land in the log. The console shows the clash and an operator confirms the truth.</p></div>
+    <div class="card"><h3>Places by local name</h3><p>Block › panchayat › village › tola pick-lists in Hindi and English, with access status: by road, boat only, cut off.</p></div>
+    <div class="card"><h3>Sensitive data, minimum fields</h3><p>Vulnerable-person records are visible only to permitted posts, and every view is logged.</p></div>
+    <div class="card"><h3>Posts, not people</h3><p>Accounts belong to posts in the alert chain. A shift handover screen lists every open item. Lost phones are revoked.</p></div>
+    <div class="card"><h3>Reports from operations</h3><p>Camps, kitchens, meals and boats in the daily report come straight from operational data.</p></div>
+  </div>
+</div></section>
+<footer><div class="wrap">Prototype by IIT Bhilai for the District Magistrate, Khagaria. Locations, posts, boats and people are sample data, to be replaced by the district's lists in week one. Not for operational use before the district's drill.</div></footer>
+</body>
+</html>

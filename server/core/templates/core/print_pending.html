@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Pending list · {{ now|date:"d M Y H:i" }}</title>
+{% if refresh %}<script>window.addEventListener("load", () => setTimeout(() => window.print(), 400));</script>{% endif %}
+<style>
+  body { font-family: "Segoe UI", system-ui, sans-serif; margin: 18px; color: #000; font-size: 12px; }
+  h1 { font-size: 18px; margin: 0; } .meta { margin: 4px 0 12px; color: #333; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 16px; } th, td { border: 1px solid #555; padding: 4px 6px; text-align: left; vertical-align: top; }
+  th { background: #eee; } .lt { font-weight: 700; } .tick { width: 50px; }
+  @media print { button { display: none; } }
+</style></head><body>
+<button onclick="window.print()" style="float:right;padding:8px 14px">Print</button>
+<h1>Khagaria control room · PENDING LIST (paper fallback)</h1>
+<div class="meta">Printed {{ now|date:"d M Y, H:i" }} by {{ post.code }} · {{ data.kpis.open }} open requests · {{ data.attention|length }} items needing attention. Write updates by hand; enter them when systems return.</div>
+<h2 style="font-size:14px">Open requests</h2>
+<table><thead><tr><th>Ref</th><th>Priority</th><th>Category</th><th>Place (code)</th><th>Access</th><th>People</th><th>Caller</th><th>Tasks</th><th class="tick">Update</th></tr></thead><tbody>
+{% for r in data.requests %}<tr class="{% if r.priority == 'life_threatening' %}lt{% endif %}"><td>{{ r.ref }}</td><td>{{ r.priority|cut:"_" }}</td><td>{{ r.category_name }}</td><td>{{ r.location.label }} ({{ r.location.code }})</td><td>{{ r.location.access }}</td><td>{{ r.people_count }} {{ r.vulnerability|join:", " }}</td><td>{{ r.caller_name }} {{ r.caller_phone }}</td>
+<td>{% for t in r.tasks %}{% if t.status != "cancelled" %}{{ t.ref }} {{ t.kind_name }} → {{ t.post }} [{{ t.status }}]{% if t.resource %} {{ t.resource.name }}{% endif %}<br>{% endif %}{% empty %}NONE{% endfor %}</td><td></td></tr>{% endfor %}
+</tbody></table>
+<h2 style="font-size:14px">Open tasks by post</h2>
+<table><thead><tr><th>Post</th><th>Phone</th><th>Task</th><th>Request</th><th>Place</th><th>Status</th><th>Resource</th><th class="tick">Update</th></tr></thead><tbody>
+{% for t in tasks %}<tr><td>{{ t.post }}</td><td>{{ t.post_phone }}</td><td>{{ t.ref }} {{ t.kind_name }}</td><td>{{ t.request_ref|default:"daily" }}</td><td>{{ t.location.label }}</td><td>{{ t.status }}{% if t.overdue %} · OVERDUE{% endif %}</td><td>{{ t.resource.name }} {{ t.resource.phone }}</td><td></td></tr>{% endfor %}
+</tbody></table>
+<h2 style="font-size:14px">Villages cut off or boat only</h2>
+<p>{% for v in data.access %}{{ v.label }} ({{ v.code }}): {{ v.access }}{% if not forloop.last %} · {% endif %}{% empty %}None{% endfor %}</p>
+</body></html>

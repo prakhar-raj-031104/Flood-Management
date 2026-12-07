@@ -1,0 +1,46 @@
+from django.urls import path
+
+from core import views
+
+urlpatterns = [
+    path("", views.landing, name="landing"),
+    path("console/", views.console, name="console"),
+    path("field/", views.field, name="field"),
+    path("field/sw.js", views.field_sw),
+    path("field/manifest.webmanifest", views.field_manifest),
+    path("print/pending", views.print_pending),
+    path("print/sitrep", views.print_sitrep),
+    # console API (session + CSRF)
+    path("api/login", views.login),
+    path("api/logout", views.logout),
+    path("api/me", views.me),
+    path("api/login-options", views.login_options),
+    path("api/bootstrap", views.bootstrap),
+    path("api/state", views.state),
+    path("api/events", views.post_events),
+    path("api/events/log", views.event_log),
+    path("api/rebuild", views.rebuild_view),
+    path("api/requests", views.requests_list),
+    path("api/requests/<uuid:rid>", views.request_detail),
+    path("api/tasks", views.tasks_list),
+    path("api/duplicates", views.duplicates),
+    path("api/triage", views.triage),
+    path("api/registers", views.registers),
+    path("api/vulnerable", views.vulnerable),
+    path("api/sitrep", views.sitrep),
+    path("api/metrics", views.metrics),
+    path("api/checklist", views.checklist),
+    path("api/handover", views.handover),
+    path("api/devices", views.devices),
+    path("api/devices/<str:device_id>/revoke", views.device_revoke),
+    path("api/daily-tasks", views.daily_tasks),
+    path("api/sms", views.sms_inbox),
+    path("api/sms/gateway", views.sms_gateway),
+    path("api/drill", views.drill_view),
+    path("api/drill/<str:action>", views.drill_view),
+    path("api/media/<uuid:aid>", views.media),
+    # field API (device token)
+    path("api/field/register", views.field_register),
+    path("api/field/sync", views.field_sync),
+    path("api/field/media", views.field_media),
+]
