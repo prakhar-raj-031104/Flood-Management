@@ -13,6 +13,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 from django.core.exceptions import ImproperlyConfigured
 
 DEBUG = os.environ.get("DEBUG", "0") == "1"
+# On Vercel the code folder is read-only; the demo database and uploads live in /tmp.
+ON_VERCEL = bool(os.environ.get("VERCEL"))
+if ON_VERCEL:
+    os.environ.setdefault("SQLITE_PATH", "/tmp/aapda.sqlite3")
+    os.environ.setdefault("MEDIA_ROOT", "/tmp/media")
 SECRET_KEY = os.environ.get("SECRET_KEY", "")
 if not SECRET_KEY:
     if not DEBUG:
@@ -20,6 +25,9 @@ if not SECRET_KEY:
     SECRET_KEY = "dev-only-insecure-key"
 ALLOWED_HOSTS = [h for h in os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1,[::1]" if not DEBUG else "*").split(",") if h]
 CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get("CSRF_TRUSTED_ORIGINS", "").split(",") if o]
+if ON_VERCEL:
+    ALLOWED_HOSTS += [".vercel.app"]
+    CSRF_TRUSTED_ORIGINS += ["https://*.vercel.app"]
 
 # Shared secret the SMS gateway sends in the X-Gateway-Key header.
 SMS_GATEWAY_KEY = os.environ.get("SMS_GATEWAY_KEY", "")
@@ -95,6 +103,8 @@ STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
 }
+# Serve static files straight from the app folders when collectstatic has not run (Vercel).
+WHITENOISE_USE_FINDERS = ON_VERCEL
 MEDIA_URL = "/media/"
 MEDIA_ROOT = Path(os.environ.get("MEDIA_ROOT", BASE_DIR / "media"))
 DATA_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024
